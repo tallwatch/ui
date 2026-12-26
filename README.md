@@ -19,6 +19,16 @@ Every primitive is a shadcn registry item at `https://ui.tallwatch.com/r/<name>.
 npx shadcn@latest add https://ui.tallwatch.com/r/button.json
 ```
 
+Or give the registry its short name once, in `components.json`:
+
+```json
+"registries": { "@tallwatch": "https://ui.tallwatch.com/r/{name}.json" }
+```
+
+```sh
+npx shadcn@latest add @tallwatch/button
+```
+
 The CLI also pulls what the component needs: the theme (tokens, status colours, base layer), the icon set, hooks and other primitives it imports. `https://ui.tallwatch.com/r/registry.json` lists every item.
 
 ## Where the work happens

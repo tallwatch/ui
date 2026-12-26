@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { COMPONENTS } from "../design-system/src/components/catalog/registry.ts";
 import { themeItem } from "./theme-item.mts";
 
 const PKG = fileURLToPath(new URL("../", import.meta.url));
@@ -64,6 +65,7 @@ export async function buildRegistry(outDir: string) {
   const queue = (await readdir(primitives)).map((f) => path.join(primitives, f));
   const items = new Map<string, Record<string, unknown>>();
   const sources = new Map<string, string>();
+  const purpose = new Map(COMPONENTS.map((entry) => [entry.slug, entry.purpose]));
   const themeUrl = `${BASE}/theme.json`;
   while (queue.length) {
     const src = queue.shift() as string;
@@ -95,6 +97,7 @@ export async function buildRegistry(outDir: string) {
       name: item.name,
       type: item.type,
       title: titleOf(item.name),
+      description: purpose.get(item.name) ?? `${titleOf(item.name)}, part of the Tallwatch design system.`,
       dependencies: [...dependencies].sort(),
       registryDependencies: [...registryDependencies].sort(),
       files: [{ path: item.out, type: item.type, content }],
@@ -114,11 +117,16 @@ export async function buildRegistry(outDir: string) {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "tallwatch",
     homepage: "https://ui.tallwatch.com",
-    items: [...items.values()].map(({ name, type, title, description }) => ({
+    // shadcn's registry directory wants each item's files listed without their content.
+    items: [...items.values()].map(({ name, type, title, description, files }) => ({
       name,
       type,
       title,
       description,
+      files: (files as { path: string; type: string }[] | undefined)?.map(({ path: p, type: t }) => ({
+        path: p,
+        type: t,
+      })),
     })),
   };
   await writeFile(path.join(outDir, "registry.json"), `${JSON.stringify(index, null, 2)}\n`);

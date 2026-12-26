@@ -4,6 +4,8 @@ import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@tallw
 import Link from "next/link";
 import { DocsHeader, DocsPage } from "./docs-prose";
 import { Guidance } from "./guidance";
+import { installCommand } from "./install";
+import { InstallCommand } from "./install-command";
 import { type CatalogEntry, findEntry, neighbours } from "./registry";
 import { loadSpecimen } from "./specimens";
 
@@ -16,6 +18,9 @@ export async function CatalogEntryPage({ slug }: { slug: string }) {
   return (
     <DocsPage>
       <DocsHeader title={entry.name} lead={entry.purpose} />
+      {entry.sources[0]?.startsWith("packages/ui/src/primitives/") ? (
+        <InstallCommand command={installCommand(entry.slug)} />
+      ) : null}
       <div className="flex flex-col gap-12">
         <Specimen />
       </div>

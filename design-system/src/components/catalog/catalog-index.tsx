@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Item, ItemContent, ItemTitle } from "@tallwatch/ui/primitives/item";
 import { DocsHeader, DocsPage, DocsSection, RuleList } from "./docs-prose";
+import { installCommand, REGISTRY_LINE } from "./install";
+import { InstallCommand } from "./install-command";
 import { type CatalogEntry, COMPONENTS, FOUNDATION_PAGES } from "./registry";
 
 const PRINCIPLES = [
@@ -48,6 +50,15 @@ export function CatalogIndex() {
         description="Every component, A to Z, with live examples and the rules for using it."
       >
         <EntryGrid entries={COMPONENTS} />
+      </DocsSection>
+      <DocsSection
+        title="Install"
+        description="Any project set up with shadcn and Tailwind CSS 4 can pull one component, with the tokens, icons and hooks it needs. Give the registry its short name once, in components.json, then add components by name."
+      >
+        <div className="flex flex-col gap-3">
+          <InstallCommand command={REGISTRY_LINE} />
+          <InstallCommand command={installCommand("button")} />
+        </div>
       </DocsSection>
       <DocsSection
         title="Principles"
