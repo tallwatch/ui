@@ -1,0 +1,56 @@
+{
+  "name": "@tallwatch/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./*": "./src/*.tsx",
+    "./hooks/use-media-query": "./src/hooks/use-media-query.ts",
+    "./hooks/use-mobile": "./src/hooks/use-mobile.ts",
+    "./hooks/use-theme-shortcut": "./src/hooks/use-theme-shortcut.ts",
+    "./icons": "./src/icons/solar-icons.tsx",
+    "./icons/*": "./src/icons/*.tsx",
+    "./icons/icon": "./src/icons/icon.tsx",
+    "./lib/cn": "./src/lib/cn.ts",
+    "./lib/theme.css": "./src/lib/theme.css",
+    "./hooks/use-copy-to-clipboard": "./src/hooks/use-copy-to-clipboard.ts",
+    "./hooks/use-highlighted-code": "./src/hooks/use-highlighted-code.ts",
+    "./lib/uptime-track": "./src/lib/uptime-track.ts",
+    "./brand/mark": "./src/brand/mark.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-test-isolation=none test/*.test.ts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@dicebear/core": "^11.2.0",
+    "@dicebear/styles": "^11.2.0",
+    "@fontsource-variable/paper-mono": "^5.2.1",
+    "@number-flow/react": "^0.6.2",
+    "@solar-icons/react": "^2.7.0",
+    "@tanstack/react-table": "^9.3.1",
+    "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.0",
+    "input-otp": "^1.5.0",
+    "motion": "^14.14.0",
+    "next-themes": "^0.4.6",
+    "react-day-picker": "^10.0.2",
+    "recharts": "3.8.0",
+    "shiki": "^4.6.0",
+    "sonner": "^2.0.8"
+  },
+  "peerDependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "shadcn": "^4.22.1",
+    "tailwindcss": "^4.3.3",
+    "tw-animate-css": "^1.4.0"
+  }
+}

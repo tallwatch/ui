@@ -1,0 +1,23 @@
+{
+  // Consumed by bundlers (Next / Vite); do not extend tsconfig.base.json.
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@tallwatch/ui": ["./src"],
+      "@tallwatch/ui/*": ["./src/*"],
+      "@tallwatch/ui/lib/*": ["./src/lib/*"],
+      "@tallwatch/ui/hooks/*": ["./src/hooks/*"]
+    }
+  },
+  "include": ["src"]
+}
