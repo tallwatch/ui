@@ -13,7 +13,13 @@ The design system behind [Tallwatch](https://tallwatch.com): React components, t
 
 ## Using it
 
-A shadcn registry, so that `npx shadcn add` can pull single components with their tokens, is being set up. Until then, copy the files you need from `src/`; each primitive imports only from this package, React and the dependencies listed in `package.json`.
+Every primitive is a shadcn registry item at `https://ui.tallwatch.com/r/<name>.json`, so in any project set up with shadcn (Tailwind CSS 4):
+
+```sh
+npx shadcn@latest add https://ui.tallwatch.com/r/button.json
+```
+
+The CLI also pulls what the component needs: the theme (tokens, status colours, base layer), the icon set, hooks and other primitives it imports. `https://ui.tallwatch.com/r/registry.json` lists every item.
 
 ## Where the work happens
 

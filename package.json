@@ -16,7 +16,7 @@
     "./lib/theme.css": "./src/lib/theme.css",
     "./hooks/use-copy-to-clipboard": "./src/hooks/use-copy-to-clipboard.ts",
     "./hooks/use-highlighted-code": "./src/hooks/use-highlighted-code.ts",
-    "./lib/uptime-track": "./src/lib/uptime-track.ts",
+    "./lib/uptime-days": "./src/lib/uptime-days.ts",
     "./brand/mark": "./src/brand/mark.ts"
   },
   "scripts": {

@@ -11,7 +11,7 @@ import {
   trackCap,
   trackSlots,
   type UptimeDay,
-} from "../src/lib/uptime-track.ts";
+} from "../src/lib/uptime-days.ts";
 
 const day = (over: Partial<UptimeDay> = {}): UptimeDay => ({
   date: "2026-11-14",

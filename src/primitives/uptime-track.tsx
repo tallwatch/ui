@@ -9,7 +9,7 @@ import {
   trackCap,
   trackSlots,
   type UptimeDay,
-} from "@tallwatch/ui/lib/uptime-track";
+} from "@tallwatch/ui/lib/uptime-days";
 import { Popover, PopoverContent, PopoverTrigger } from "@tallwatch/ui/primitives/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@tallwatch/ui/primitives/tooltip";
 import { UptimeTrackDay, UptimeTrackStart } from "@tallwatch/ui/primitives/uptime-track-day";
@@ -17,7 +17,7 @@ import { UptimeTrackReadout } from "@tallwatch/ui/primitives/uptime-track-readou
 import { cn } from "@tallwatch/ui/lib/cn";
 import { type CSSProperties, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
-export type { UptimeDay } from "@tallwatch/ui/lib/uptime-track";
+export type { UptimeDay } from "@tallwatch/ui/lib/uptime-days";
 
 const SIZE = { full: { height: 28, pad: 3, minCap: 3 }, compact: { height: 16, pad: 2, minCap: 2 } };
 const sig = (d: UptimeDay) => `${d.date}:${d.uptimePct}:${d.downSec}:${d.degradedSec}:${d.maintenanceSec}`;

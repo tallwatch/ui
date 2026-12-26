@@ -1,4 +1,4 @@
-import { formatUptimePct } from "@tallwatch/ui/lib/uptime-track";
+import { formatUptimePct } from "@tallwatch/ui/lib/uptime-days";
 import { Badge, STATE_LABEL } from "@tallwatch/ui/primitives/badge";
 import { Checkbox } from "@tallwatch/ui/primitives/checkbox";
 import { createAppColumnHelper, type DataTableColumnProps } from "@tallwatch/ui/primitives/data-table";

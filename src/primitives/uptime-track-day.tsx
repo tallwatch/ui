@@ -1,6 +1,6 @@
 "use client";
 
-import { type CapKind, isNoData, type UptimeDay } from "@tallwatch/ui/lib/uptime-track";
+import { type CapKind, isNoData, type UptimeDay } from "@tallwatch/ui/lib/uptime-days";
 import { cn } from "@tallwatch/ui/lib/cn";
 import { useState } from "react";
 

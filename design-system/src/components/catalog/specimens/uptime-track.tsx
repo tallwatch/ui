@@ -1,6 +1,6 @@
 "use client";
 
-import { periodUptime } from "@tallwatch/ui/lib/uptime-track";
+import { periodUptime } from "@tallwatch/ui/lib/uptime-days";
 import { Badge } from "@tallwatch/ui/primitives/badge";
 import { type UptimeDay, UptimeTrack } from "@tallwatch/ui/primitives/uptime-track";
 import { UptimeTrackSkeleton } from "@tallwatch/ui/primitives/uptime-track-skeleton";
@@ -42,7 +42,7 @@ const NEW_MONITOR = series({}, 89);
 
 const summary = (days: readonly UptimeDay[]) => `${periodUptime(days)}% uptime`;
 
-const PUBLIC_CODE = `import { periodUptime } from "@tallwatch/ui/lib/uptime-track";
+const PUBLIC_CODE = `import { periodUptime } from "@tallwatch/ui/lib/uptime-days";
 import { UptimeTrack } from "@tallwatch/ui/primitives/uptime-track";
 
 <UptimeTrack
