@@ -12,7 +12,7 @@ import { CopyButton } from "@tallwatch/ui/primitives/copy-button";
 import { SegmentedControl } from "@tallwatch/ui/primitives/toggle-group";
 import { useEffect, useState } from "react";
 import type { addCommands } from "./install";
-import { PackageManagerIcon } from "./package-manager-icon";
+import { BrandIcon } from "./brand-icon";
 
 type Commands = ReturnType<typeof addCommands>;
 type Manager = keyof Commands;
@@ -39,7 +39,7 @@ export function AddCommand({ commands }: { commands: Commands }) {
               value,
               label: (
                 <>
-                  <PackageManagerIcon name={value} />
+                  <BrandIcon name={value} />
                   {value}
                 </>
               ),

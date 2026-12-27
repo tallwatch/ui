@@ -1,30 +1,24 @@
 import { ChevronLeft, ChevronRight } from "@tallwatch/ui/icons";
 import { Icon } from "@tallwatch/ui/icons/icon";
-import { CopyButton } from "@tallwatch/ui/primitives/copy-button";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@tallwatch/ui/primitives/item";
 import Link from "next/link";
 import { DocsHeader, DocsPage } from "./docs-prose";
 import { MdxPage } from "./mdx-page";
-import { pageAsText } from "./page-text";
+import { PageMenu } from "./page-menu";
+import { wholePageAsText } from "./page-text";
 import { findPage, neighbours, type Page } from "./registry";
 
 export async function CatalogEntryPage({ slug }: { slug: string }) {
   const page = findPage(slug);
   if (!page) return null;
   const { prev, next } = neighbours(slug);
-  const lead = page.lead ?? page.purpose;
-  const text = `# ${page.name}\n\n${lead}\n\n${await pageAsText(slug, { withCode: true })}`;
 
   return (
     <DocsPage>
       <DocsHeader
         title={page.name}
-        lead={lead}
-        action={
-          <CopyButton value={text} variant="outline" size="xs">
-            Copy page
-          </CopyButton>
-        }
+        lead={page.lead ?? page.purpose}
+        action={<PageMenu slug={slug} text={await wholePageAsText(slug)} />}
       />
       <MdxPage slug={slug} />
       <footer className="border-t border-border pt-8">

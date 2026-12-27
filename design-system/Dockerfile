@@ -27,6 +27,9 @@ COPY <<EOF /etc/caddy/Caddyfile
 	# Next exports social cards with no extension, and Caddy never sniffs a type.
 	@og path /opengraph-image */opengraph-image
 	header @og Content-Type image/png
+	# As text, because browsers download text/markdown.
+	@md path *.md
+	header @md Content-Type "text/plain; charset=utf-8"
 	file_server
 	handle_errors 404 {
 		rewrite * /404.html

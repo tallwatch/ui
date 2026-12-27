@@ -2,6 +2,7 @@
 
 import { ExternalLink, Moon, PanelLeft, Sun } from "@tallwatch/ui/icons";
 import { AppIcon } from "@tallwatch/ui/icons/app-icon";
+import { GitHub } from "@tallwatch/ui/icons/github-icon";
 import { Icon } from "@tallwatch/ui/icons/icon";
 import { Badge } from "@tallwatch/ui/primitives/badge";
 import {
@@ -111,6 +112,12 @@ export function CatalogSidebar() {
 
       <SidebarFooter>
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton tooltip="GitHub" render={<a href="https://github.com/tallwatch/ui" />}>
+              <GitHub />
+              <span>GitHub</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               tooltip="Open Tallwatch"
