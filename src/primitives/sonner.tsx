@@ -33,7 +33,7 @@ function Toaster({ duration = 4000, ...props }: Omit<ToasterProps, "expand">) {
         style={
           {
             "--toast-time": `${duration}ms`,
-            "--toast-line": unknown ? "transparent" : "var(--muted-foreground)",
+            "--toast-line": unknown ? "transparent" : "var(--primary)",
           } as CSSProperties
         }
         icons={{
@@ -48,7 +48,7 @@ function Toaster({ duration = 4000, ...props }: Omit<ToasterProps, "expand">) {
           classNames: {
             toast: cn(
               "group/toast data-[expanded=false]:data-[front=false]:*:opacity-0 flex w-(--width) flex-wrap items-start gap-x-2.5 gap-y-3 rounded-lg bg-popover px-4 py-3.5 text-sm text-popover-foreground shadow-md ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              "bg-linear-to-r from-(--toast-line)/50 to-(--toast-line)/50 bg-[size:0_2px] bg-bottom-left bg-no-repeat not-data-[type=loading]:not-has-data-button:animate-[toast-time-left_var(--toast-time)_linear] data-[expanded=true]:[animation-play-state:paused]!"
+              "bg-linear-to-r from-(--toast-line) to-(--toast-line) bg-[size:0_2px] bg-bottom-left bg-no-repeat not-data-[type=loading]:not-has-data-button:animate-[toast-time-left_var(--toast-time)_linear] data-[expanded=true]:[animation-play-state:paused]!"
             ),
             // `relative` holds the spinner, which Sonner positions over the icon.
             icon: "relative mt-0.5 flex size-4 shrink-0 items-center justify-center group-data-[type=success]/toast:text-status-up group-data-[type=info]/toast:text-status-maintenance group-data-[type=error]/toast:text-status-down group-data-[type=warning]/toast:text-status-degraded",
