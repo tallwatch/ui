@@ -2,6 +2,9 @@
 
 The design system behind [Tallwatch](https://tallwatch.com): React components, theme tokens, icons and hooks, built on [shadcn/ui](https://ui.shadcn.com) (base-vega) and Tailwind CSS 4. Every component is documented with live examples at [ui.tallwatch.com](https://ui.tallwatch.com).
 
+
+<img width="3600" height="2085" alt="image" src="https://github.com/user-attachments/assets/55f5070e-a0f6-4ea3-b8ff-c4f61786c063" />
+
 ## What is here
 
 - `src/primitives/` – one file per component (button, dialog, data table, timeline, uptime track, …). Each keeps its own helpers, state and styles.
