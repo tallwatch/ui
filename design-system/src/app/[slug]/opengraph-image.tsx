@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { findPage, PAGES } from "@/components/catalog/registry";
 import { OG_SIZE, ogCard } from "@/components/seo/og-card";
 import { SITE_NAME } from "@/components/seo/page-metadata";
@@ -13,6 +14,7 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const entry = findPage(slug);
-  return ogCard({ title: entry?.name ?? SITE_NAME, description: entry?.purpose ?? "" });
+  const page = findPage(slug);
+  if (!page) notFound();
+  return ogCard(page);
 }

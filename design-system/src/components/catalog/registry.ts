@@ -39,6 +39,13 @@ export const CATALOG: readonly CatalogEntry[] = [...FOUNDATION_PAGES, ...COMPONE
 // Every page but the Overview, in the order of the sidebar and the prev/next links.
 export const PAGES: readonly Page[] = [...GET_STARTED, ...CATALOG];
 
+/** What a page is, in one or two words. */
+export function groupOf(page: Page): string {
+  if (GET_STARTED.includes(page)) return "Get started";
+  if (FOUNDATION_PAGES.some(({ slug }) => slug === page.slug)) return "Foundation";
+  return HOOK_PAGES.some(({ slug }) => slug === page.slug) ? "Hook" : "Component";
+}
+
 export const findPage = (slug: string) => PAGES.find((page) => page.slug === slug);
 
 export function neighbours(slug: string) {
