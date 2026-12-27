@@ -1,0 +1,24 @@
+## Scale
+
+These are Tailwind's own classes. A bigger box has rounder corners.
+
+| Class | Use |
+| --- | --- |
+| <Sample look="rounded-xl border bg-muted" /> `rounded-xl` | 12px. Outer boxes: panels, item lists, dialogs and menus. |
+| <Sample look="rounded-lg border bg-muted" /> `rounded-lg` | 8px. Boxes inside those, and toasts. |
+| <Sample look="rounded-md border bg-muted" /> `rounded-md` | 6px. Controls: buttons, fields, toggle groups and alerts. |
+| <Sample look="rounded-sm border bg-muted" /> `rounded-sm` | 4px. Small parts: options in a menu, tooltips, badges and extra small buttons. |
+| <Sample look="rounded-xs border bg-muted" /> `rounded-xs` | 2px. Marks: keycaps and the bars in a meter or an uptime track. |
+| <Sample look="rounded-full border bg-muted" /> `rounded-full` | Radio buttons, status dots and suggested questions. Avatars and logos stay square. |
+
+## Nested boxes
+
+The inner radius is the outer radius less the gap. A panel is 12px with a 4px gap, so its body is 8px.
+
+<NestedRadius />
+
+## Best practices
+
+- Pick the radius by the kind of element, and keep it on every screen.
+- Give a box inside a rounded box the next smaller radius.
+- Keep avatars and logos square.

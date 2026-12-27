@@ -1,0 +1,118 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+```
+
+```tsx
+<DropdownMenu>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    Actions
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem onClick={() => location.reload()}>
+      Reload
+    </DropdownMenuItem>
+    <DropdownMenuItem onClick={() => window.print()}>
+      Print
+    </DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+## Composition
+
+```text
+DropdownMenu
+├── DropdownMenuTrigger
+└── DropdownMenuContent
+    ├── DropdownMenuGroup
+    │   ├── DropdownMenuLabel
+    │   ├── DropdownMenuItem
+    │   │   └── DropdownMenuItemDescription
+    │   └── DropdownMenuCheckboxItem
+    ├── DropdownMenuSeparator
+    ├── DropdownMenuRadioGroup
+    │   └── DropdownMenuRadioItem
+    └── DropdownMenuSub
+        ├── DropdownMenuSubTrigger
+        └── DropdownMenuSubContent
+            └── DropdownMenuItem
+```
+
+## Row actions
+
+Name the icon trigger after the row it acts on.
+
+<Example file="row-actions" />
+
+## Checkboxes and radio items
+
+Use checkbox items for settings people turn on or off, and radio items for one choice. Both leave the menu open.
+
+<Example file="view-options" />
+
+## Descriptions
+
+Add a `DropdownMenuItemDescription` when the name does not say enough, or to say why an item is disabled.
+
+<Example file="with-descriptions" />
+
+## Submenu
+
+Use `DropdownMenuSub` for a short set of choices that would crowd the first list. Listen for the key in a `Kbd` yourself, because the menu only shows it.
+
+<Example file="submenu" />
+
+## Links
+
+Pass a `Link` to `render`. Set `aria-current="page"` on the page people are on.
+
+<Example file="page-links" />
+
+## Avatars
+
+Set `size="lg"` for rows with an avatar or a long name. Set `closeOnClick` on a radio item that changes the whole page.
+
+<Example file="switch-workspace" />
+
+## Best practices
+
+- Put destructive items last, after a separator.
+- Confirm a destructive item in an [Alert dialog](/alert-dialog), and render the dialog outside the menu, which is gone by then.
+- Give every item an icon, or none of them.
+- Set `align="end"` on a menu at the end of a row.
+- Use a [Select](/select) to pick a value in a form.
+- Use a [Command](/command) for a list people search.
+- Use a [Button](/button) for one or two actions with room to show them.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the menu, or runs the highlighted item. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Opens the menu on its last or first item, then moves through the items. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last item. |
+| <Kbd>A to Z</Kbd> | Jumps to the next item that starts with the typed text. |
+| <Kbd>Right</Kbd> <Kbd>Left</Kbd> | Opens or closes a submenu. |
+| <Kbd>Esc</Kbd> | Closes the menu. In a submenu, closes only the submenu. |
+
+- Name an icon-only trigger after what the menu acts on, such as Checkout API actions.
+- Move focus yourself after an action that removes the row of the trigger, for example to the heading of the list.
+
+## API reference
+
+Other props pass through to [Base UI Menu](https://base-ui.com/react/components/menu).
+
+<Props />

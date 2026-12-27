@@ -63,7 +63,6 @@ type CopyButtonProps = Omit<ComponentProps<typeof Button>, "onClick"> & {
   value: string;
   children?: ReactNode;
   layout?: "action" | "value";
-  fullWidth?: boolean;
 };
 
 const LABEL = { copied: "Copied", error: "Copy failed" } as const;
@@ -72,7 +71,6 @@ export function CopyButton({
   value,
   children,
   layout = "action",
-  fullWidth = false,
   variant,
   size,
   className,
@@ -104,7 +102,7 @@ export function CopyButton({
         data-copy-status={status}
         className={
           layout === "value"
-            ? cn("max-w-full", fullWidth ? "w-full justify-between" : "w-fit", className)
+            ? cn("w-fit max-w-full", className)
             : className
         }
         onClick={() => {

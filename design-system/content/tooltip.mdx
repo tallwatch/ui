@@ -1,0 +1,78 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+```
+
+```tsx
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" />}>
+    99.98%
+  </TooltipTrigger>
+  <TooltipContent>Uptime over 30 days</TooltipContent>
+</Tooltip>
+```
+
+## Composition
+
+```text
+TooltipProvider
+└── Tooltip
+    ├── TooltipTrigger
+    └── TooltipContent
+```
+
+## Icon buttons
+
+Repeat the `aria-label` of the button in the tooltip.
+
+<Example file="icon-buttons" />
+
+## Truncated text
+
+Show the full text of a line that is cut. Use a button as the trigger, so the keyboard reaches it.
+
+<Example file="text-cut-short" />
+
+## Menu button
+
+Pass the menu trigger to `render` on `TooltipTrigger`, and the button to `render` on the menu trigger.
+
+<Example file="on-a-menu-button" />
+
+## Best practices
+
+- Put one `TooltipProvider` around your whole app, so every tooltip shares its delay.
+- Keep the text to a short label that people can do without, because touch screens do not show it.
+- Add a tooltip to an icon button, unless the icon is familiar, such as close, copy or delete.
+- Say why a control is off in text beside it.
+- Use a [Popover](/popover) for anything people click or read at length.
+- Use a [Field](/field) description for help with a form field.
+- Use an [Alert](/alert) for a condition people must know.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Shows the tooltip when the trigger gets focus, and hides it when focus moves on. |
+| <Kbd>Esc</Kbd> | Hides the tooltip and keeps focus on the trigger. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Presses the trigger and hides the tooltip. |
+
+- Give an icon button its own `aria-label`, because screen readers do not read the tooltip.
+- Use a button or a link as the trigger. Plain text cannot take focus.
+
+## API reference
+
+Other props pass through to [Base UI Tooltip](https://base-ui.com/react/components/tooltip).
+
+<Props />

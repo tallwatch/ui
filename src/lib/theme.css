@@ -49,13 +49,11 @@
   --font-mono: "Paper Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --grid-template-columns-fr-auto: 1fr auto;
   --grid-template-columns-auto-fr: auto 1fr;
   --grid-template-columns-fr-fr-auto: 1fr 1fr auto;
   --grid-template-columns-fr-2fr-auto: 1fr 2fr auto;
   --grid-template-columns-center: minmax(0, 1fr) auto minmax(0, 1fr);
   --grid-template-columns-fr-aside: minmax(0, 1fr) 8.75rem;
-  --grid-template-columns-aside-fr: 8.75rem minmax(0, 1fr);
   --spacing-safe: max(1.25rem, env(safe-area-inset-bottom));
   --spacing-sheet: 80dvh;
 }
@@ -82,7 +80,6 @@
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.53 0 0);
   --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
@@ -95,8 +92,6 @@
   --radius: 0.6rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.546 0.245 262.881);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
   --sidebar-accent: oklch(0.97 0 0);
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
@@ -132,7 +127,6 @@
   --muted: oklch(0.269 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
@@ -144,8 +138,6 @@
   --chart-5: oklch(0.68 0.17 350);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.623 0.214 259.815);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);

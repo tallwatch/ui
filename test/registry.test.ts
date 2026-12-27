@@ -62,6 +62,7 @@ test("the theme carries the tokens and the base layer", async () => {
   const theme = await item("theme");
   assert.equal(theme.type, "registry:theme");
   assert.equal(theme.cssVars.theme["color-status-up"], "var(--status-up)");
+  assert.equal(theme.cssVars.theme["radius-md"], "0.375rem");
   assert.match(theme.cssVars.light.background, /^oklch/);
   assert.notEqual(theme.cssVars.light["status-up"], theme.cssVars.dark["status-up"]);
   assert.deepEqual(theme.css['@import "@fontsource-variable/paper-mono"'], {});

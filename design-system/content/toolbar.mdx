@@ -1,0 +1,85 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import {
+  Toolbar,
+  ToolbarActions,
+  ToolbarSearch,
+} from "@/components/ui/toolbar";
+```
+
+```tsx
+const [search, setSearch] = useState("");
+
+<Toolbar>
+  <ToolbarSearch
+    label="Search monitors"
+    value={search}
+    onValueChange={setSearch}
+  />
+  <ToolbarActions>
+    <Button size="sm">Add monitor</Button>
+  </ToolbarActions>
+</Toolbar>
+```
+
+## Composition
+
+```text
+Toolbar
+├── ToolbarSearch
+├── SegmentedControl
+└── ToolbarActions
+    └── Button
+```
+
+## Clear button
+
+Show a Clear button before `ToolbarActions` while a search or a filter is set.
+
+<Example file="filter-a-list" wide />
+
+## Filters
+
+Show the picked value on each filter. Filters that do not fit wrap to the next line.
+
+<Example file="many-filters" wide />
+
+## Keyboard shortcut
+
+Pass a [Kbd](/kbd) to `shortcut` to show the key. Listen for the key in your own code, and ignore it while people type.
+
+<Example file="shortcut" wide />
+
+## Loading
+
+Show a skeleton the size of the field, so the row does not move when the list arrives.
+
+<Example file="loading" wide />
+
+## Best practices
+
+- Order the row: search, filters, a Clear button while a filter is set, then `ToolbarActions`.
+- Use the small size of every control.
+- Put controls straight in `Toolbar`. A wrapper breaks how they wrap on phones.
+- Use the header of a [Panel](/panel) for actions on that panel.
+- Use a [Selection bar](/selection-bar) for actions on the rows people picked.
+
+## Accessibility
+
+- Pass `label` when the toolbar holds filters, so screen readers announce a group.
+- Announce the new result in a `role="status"` text, because focus stays in the field.
+- Name every filter, such as with `aria-label` on a segmented control.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

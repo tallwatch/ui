@@ -72,10 +72,8 @@ function SelectContent({
   align = "start",
   alignOffset = 0,
   ref,
-  container,
   ...props
 }: SelectPrimitive.Popup.Props &
-  Pick<SelectPrimitive.Portal.Props, "container"> &
   Pick<
     SelectPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
@@ -135,7 +133,7 @@ function SelectContent({
       : { y: NONE, height: NONE, opacity: { duration: 0.1, ease: EASE } }
 
   return (
-    <SelectPrimitive.Portal container={container}>
+    <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}

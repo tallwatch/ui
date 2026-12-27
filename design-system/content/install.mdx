@@ -1,0 +1,83 @@
+## 1. Set up shadcn
+
+Skip this when the project already has a `components.json`. When it asks for a component library, pick Base UI. Any preset works, because the next step replaces its colors.
+
+```bash
+npx shadcn@latest init
+```
+
+In Vite, add Tailwind CSS 4 and the `@` path alias first, as in [shadcn's Vite guide](https://ui.shadcn.com/docs/installation/vite). The init stops without them.
+
+## 2. Add the theme
+
+It brings the color tokens, the status colors, the corner sizes and Paper Mono, the font for code. Answer yes when it asks to overwrite the existing CSS variables, or the components keep the colors of the preset.
+
+```bash
+npx shadcn@latest add https://ui.tallwatch.com/r/theme.json
+```
+
+## 3. Load the font
+
+Text is Geist, which the theme reads from the `--font-geist-sans` variable.
+
+```bash
+npm install geist
+```
+
+```tsx
+import { GeistSans } from "geist/font/sans";
+import type { ReactNode } from "react";
+import "./globals.css";
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={GeistSans.variable}>
+      <body className="font-sans">{children}</body>
+    </html>
+  );
+}
+```
+
+That is the layout of a Next.js app. Elsewhere, load Geist your own way and set `--font-geist-sans` to its name.
+
+## 4. Add a component
+
+The full address works with no setup, and every component page shows its own command.
+
+```bash
+npx shadcn@latest add https://ui.tallwatch.com/r/button.json
+```
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export default function Page() {
+  return <Button>New monitor</Button>;
+}
+```
+
+Components land in `components/ui`, hooks in `hooks` and helpers in `lib`. The examples on this site use the same paths. Add every component an example imports, and outside Next.js swap `next/link` for your router's link.
+
+## 5. Give the registry a short name
+
+Optional. Add the registries line to `components.json` once, then add components by name.
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "registries": {
+    "@tallwatch": "https://ui.tallwatch.com/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @tallwatch/button
+```
+
+## Best practices
+
+- Upgrade to Tailwind CSS 4 first. The theme uses its syntax.
+- Put `class="dark"` on `html` for the dark theme. The system setting alone does nothing.
+- Keep the Base UI parts. A Radix part of the same name does not fit.
+- Change the look of a component with its props, and its layout with a wrapper element.

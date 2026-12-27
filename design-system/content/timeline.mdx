@@ -1,0 +1,90 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Bell, TriangleAlert } from "@/components/ui/icons";
+import {
+  Timeline,
+  TimelineItem,
+  TimelineList,
+} from "@/components/ui/timeline";
+```
+
+```tsx
+<Timeline>
+  <TimelineList>
+    <TimelineItem icon={Bell} time="14:04" title="Alert sent" />
+    <TimelineItem
+      icon={TriangleAlert}
+      state="down"
+      time="14:02"
+      title="Incident opened"
+    />
+  </TimelineList>
+</Timeline>
+```
+
+## Composition
+
+```text
+Timeline
+└── TimelineList
+    ├── TimelineItem
+    └── TimelineRow
+```
+
+## Incident history
+
+Pass what happened as `children`, and the person who did it as `actor`.
+
+<Example file="incident" wide />
+
+## States
+
+Set `state` on an event that changes the state. Every other event keeps a gray marker.
+
+<Example file="states" wide />
+
+## Comments
+
+Use `TimelineRow` for a row of your own, with an [Avatar](/avatar) as the `marker` for what a person wrote.
+
+<Example file="comments" wide />
+
+## Steps
+
+Set `markerAlign` to `panel` for a row that holds a panel, and to `center` for a single button.
+
+<Example file="steps" wide />
+
+## Long history
+
+Show the latest few events, and put the button for the rest after `TimelineList`.
+
+<Example file="long-history" wide />
+
+## Best practices
+
+- List a log newest first, and a discussion oldest first above its comment box.
+- Use one icon per kind of event.
+- Keep the title to a few words, because it is cut to one line. Put the rest in `children`.
+- Use a [Log view](/log-view) for log lines.
+- Use a [Data table](/data-table) for records with the same columns.
+- Use an [Uptime track](/uptime-track) for uptime day by day.
+
+## Accessibility
+
+- Say what happened in the title, because screen readers skip the icon and the color.
+- Pass a `time` element with a `dateTime` when the text is not a full date, such as 14:02.
+- Announce events that arrive while people watch in a `role="status"` text beside the list.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

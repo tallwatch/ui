@@ -1,6 +1,6 @@
 "use client";
 
-import { Panel, PanelContent } from "@tallwatch/ui/primitives/panel";
+import { PanelContent } from "@tallwatch/ui/primitives/panel";
 import {
   Select,
   SelectContent,
@@ -11,7 +11,8 @@ import {
 import { Switch } from "@tallwatch/ui/primitives/switch";
 import { SegmentedControl } from "@tallwatch/ui/primitives/toggle-group";
 import { type ReactNode, useState } from "react";
-import { SpecimenCode } from "./specimen-layout";
+import { ExampleCode } from "./example-code";
+import { Specimen } from "./specimen";
 
 type Value = string | boolean;
 type Controls = Record<string, readonly Value[]>;
@@ -44,29 +45,31 @@ export function Playground<const C extends Controls>({
 
   return (
     <section aria-label="Try it">
-      <Panel>
-        <PanelContent padding="none">
-          <div className="flex min-h-52 w-full items-center justify-center bg-background px-6 py-10">
-            {children(values)}
-          </div>
-        </PanelContent>
-        <PanelContent padding="none">
-          <div className="divide-y divide-border">
-            {Object.entries(controls).map(([name, options]) => (
-              <div key={name} className="flex min-h-12 items-center justify-between gap-4 px-4 py-2">
-                <span className="text-sm">{name}</span>
-                <Control
-                  name={name}
-                  options={options}
-                  value={values[name] as Value}
-                  onChange={(value) => setValues((current) => ({ ...current, [name]: value }))}
-                />
+      <Specimen
+        align="center"
+        below={
+          <>
+            <PanelContent padding="none">
+              <div className="divide-y divide-border">
+                {Object.entries(controls).map(([name, options]) => (
+                  <div key={name} className="flex min-h-12 items-center justify-between gap-4 px-4 py-2">
+                    <span className="font-mono text-sm">{name}</span>
+                    <Control
+                      name={name}
+                      options={options}
+                      value={values[name] as Value}
+                      onChange={(value) => setValues((current) => ({ ...current, [name]: value }))}
+                    />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </PanelContent>
-        <SpecimenCode code={code(jsxProps(values, defaults as Record<string, Value>), values)} />
-      </Panel>
+            </PanelContent>
+            <ExampleCode code={code(jsxProps(values, defaults as Record<string, Value>), values)} />
+          </>
+        }
+      >
+        {children(values)}
+      </Specimen>
     </section>
   );
 }

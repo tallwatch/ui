@@ -1,4 +1,4 @@
-// The design-system practices a machine can check. The rest are the `practices` in design-system/src/components/catalog/registry-*.ts.
+// The design-system practices a machine can check. The rest are the Rules on each page in design-system/content/*.mdx.
 
 // Plain ESTree nodes: oxlint ships no types for them.
 type Node = any;

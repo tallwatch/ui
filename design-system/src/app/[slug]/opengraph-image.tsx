@@ -1,4 +1,4 @@
-import { CATALOG, findEntry } from "@/components/catalog/registry";
+import { findPage, PAGES } from "@/components/catalog/registry";
 import { OG_SIZE, ogCard } from "@/components/seo/og-card";
 import { SITE_NAME } from "@/components/seo/page-metadata";
 
@@ -8,11 +8,11 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return CATALOG.map((entry) => ({ slug: entry.slug }));
+  return PAGES.map(({ slug }) => ({ slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const entry = findEntry(slug);
+  const entry = findPage(slug);
   return ogCard({ title: entry?.name ?? SITE_NAME, description: entry?.purpose ?? "" });
 }

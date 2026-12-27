@@ -3,3 +3,35 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@tallwatch/ui/lib/theme.css";
+@import "@tallwatch/ui/lib/typeset.css";
+
+/* The docs read at the app's own text size. */
+.typeset-docs {
+  --typeset-size: 0.875rem;
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+
+  > h2 {
+    font-size: 1rem;
+    margin-block-start: 3.5rem;
+    scroll-margin-block-start: 2rem;
+  }
+  > h2:first-child {
+    margin-block-start: 0;
+  }
+  h3:not(.not-typeset *) {
+    font-size: 0.875rem;
+    margin-block-start: 2.5rem;
+    scroll-margin-block-start: 2rem;
+  }
+  > h2 + div > table {
+    margin-block-start: 0;
+  }
+  table:not(.not-typeset *) {
+    width: 100%;
+  }
+  /* Names and keys stay on one line; the last column takes the wrapping. */
+  td:first-child:not(.not-typeset *) {
+    white-space: nowrap;
+  }
+}

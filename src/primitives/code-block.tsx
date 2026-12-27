@@ -84,6 +84,8 @@ function CodeBlockContent({
       data-wrap={wrap || undefined}
       data-numbered={lineNumbers || undefined}
       dir="ltr"
+      role="group"
+      aria-label="Code"
       tabIndex={0}
       className={cn(
         "min-h-0 min-w-0 flex-1 overflow-auto rounded-md bg-card px-3 py-2 text-start font-mono text-sm leading-6 shadow-xs ring-1 ring-border outline-none [scrollbar-width:thin] focus-visible:ring-3 focus-visible:ring-ring/50 group-data-[size=sm]/code-block:text-xs group-data-[size=sm]/code-block:leading-5 data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap group-data-[variant=embedded]/code-block:rounded-none group-data-[variant=embedded]/code-block:bg-transparent group-data-[variant=embedded]/code-block:px-5 group-data-[variant=embedded]/code-block:py-3 group-data-[variant=embedded]/code-block:shadow-none group-data-[variant=embedded]/code-block:not-focus-visible:ring-0 group-data-[variant=embedded]/code-block:ring-inset",
@@ -143,12 +145,14 @@ function CodeView({
       <CopyButton value={code} variant="ghost" size="icon-xs" aria-label="Copy" />
     </CodeBlockActions>
   ) : null
+  // Beside several lines the button would leave an empty strip down the side.
+  const header = title || (copyable && code.trimEnd().includes("\n"))
 
   return (
     <CodeBlock variant={variant} size={size} className={MAX_HEIGHT[maxHeight]}>
-      {title ? (
+      {header ? (
         <CodeBlockHeader>
-          <CodeBlockTitle>{title}</CodeBlockTitle>
+          {title ? <CodeBlockTitle>{title}</CodeBlockTitle> : null}
           {actions}
         </CodeBlockHeader>
       ) : null}
@@ -157,7 +161,7 @@ function CodeView({
           <CodeBlockLine key={index}>{line}</CodeBlockLine>
         ))}
       </CodeBlockContent>
-      {title ? null : actions}
+      {header ? null : actions}
     </CodeBlock>
   )
 }

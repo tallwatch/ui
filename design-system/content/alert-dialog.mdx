@@ -1,0 +1,104 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+```
+
+```tsx
+<AlertDialog>
+  <AlertDialogTrigger render={<Button variant="destructive" />}>
+    Delete monitor
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Delete this monitor?</AlertDialogTitle>
+      <AlertDialogDescription>This can't be undone.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <Button variant="destructive">Delete monitor</Button>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Composition
+
+```text
+AlertDialog
+├── AlertDialogTrigger
+└── AlertDialogContent
+    ├── AlertDialogHeader
+    │   ├── AlertDialogTitle
+    │   └── AlertDialogDescription
+    └── AlertDialogFooter
+        ├── AlertDialogCancel
+        └── ActionButton
+```
+
+## Pending request
+
+Disable Cancel while the request runs, and refuse the change in `onOpenChange`.
+
+<Example file="delete-something" />
+
+## Opened from a menu
+
+Set `open` from the menu item, and leave out the trigger. Render the dialog beside the menu, because the menu unmounts when it closes.
+
+<Example file="from-a-menu" />
+
+## Failed request
+
+Keep the dialog open, and give the reason in an [Alert](/alert) above the buttons.
+
+<Example file="when-it-fails" />
+
+## Non-destructive action
+
+Use the default button when the action is final but nothing is lost.
+
+<Example file="nothing-is-deleted" />
+
+## Best practices
+
+- Confirm only what loses something or cannot be undone. People click through a question they see all the time.
+- Ask with the verb and the object, such as Delete this monitor?, and repeat them on the button.
+- Say in the description what will be lost, and whether it can be undone.
+- Use an [Action button](/action-button) for a request. While it runs, disable Cancel and refuse the change in `onOpenChange`.
+- Close the dialog yourself when the action is done. Only Cancel and Esc close it.
+- Use a [Dialog](/dialog) for a form or a payment.
+- Use a [Toast](/sonner) to say that the action worked.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the dialog from its trigger, or presses the focused button. |
+| <Kbd>Tab</Kbd> | Moves through the buttons without leaving the dialog. |
+| <Kbd>Esc</Kbd> | Closes the dialog, unless `onOpenChange` refuses. |
+
+- Put Cancel before the action, with no link or field above it, so focus starts on Cancel.
+- Always include `AlertDialogCancel`. There is no close button, and a click outside does nothing.
+- Pass `finalFocus` to `AlertDialogContent` when the action removes the element that opened the dialog.
+
+## API reference
+
+Other props pass through to [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog).
+
+<Props />

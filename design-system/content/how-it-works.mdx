@@ -1,0 +1,23 @@
+## One file per component
+
+A component, its helpers and its styles are in one file under `src/primitives`. A new need becomes a prop or a variant of the component that covers it.
+
+## Color tokens
+
+Components use only the theme's tokens, such as `foreground`, `muted` and `border`. Light and dark work with no extra code.
+
+## Styling
+
+Set the look of a component with its props. Put width, spacing and position on a plain wrapper element. The lint rules refuse a `className` on a component.
+
+## Icons
+
+Icons are Solar Line Duotone, exported under the names lucide uses. Render them through `Icon`, which sets their size and tone.
+
+## Registry
+
+The build writes a shadcn registry item from each source file. It rewrites the imports to your project's paths, pins the dependencies and adds the theme.
+
+## Examples and props
+
+The site runs the example files it shows, and checks the props tables against the types of the components.

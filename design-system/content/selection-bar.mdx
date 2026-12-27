@@ -1,0 +1,70 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { SelectionBar } from "@/components/ui/selection-bar";
+import { useState } from "react";
+```
+
+```tsx
+const ids = ["storefront", "checkout-api"];
+const [selected, setSelected] = useState(["storefront"]);
+
+{selected.length > 0 ? (
+  <SelectionBar
+    label="Bulk monitor actions"
+    count={selected.length}
+    totalCount={ids.length}
+    allSelected={selected.length === ids.length}
+    onSelectAll={() => setSelected(ids)}
+    onClear={() => setSelected([])}
+  >
+    <Button variant="outline" size="sm">
+      Pause
+    </Button>
+  </SelectionBar>
+) : null}
+```
+
+## Table rows
+
+Render the bar after the table while a row is ticked, and pass the number of rows as `totalCount`.
+
+<Example file="on-a-table" wide />
+
+## Pending action
+
+Set `busy` to lock Select all and the clear button while an action runs. Disable your own buttons yourself.
+
+<Example file="while-it-runs" />
+
+## Several pages
+
+Pass the number of matches on every page as `totalCount`. After Select all, store the ids people untick instead of loading every id.
+
+<Example file="across-pages" />
+
+## Best practices
+
+- Render the bar only while something is selected, and empty the selection when the action is done.
+- Keep to a few actions, with a destructive one last.
+- Confirm a destructive action in an [Alert dialog](/alert-dialog).
+- Show only the icons of your actions on phones, to save room.
+- Use a [Dropdown menu](/dropdown-menu) for actions on one row.
+- Use a [Toolbar](/toolbar) for search, filters and page actions.
+
+## Accessibility
+
+- Set `aria-label` on an action that hides its text on phones, or it has no name there.
+- Move focus yourself when an action deletes the selected rows. The bar returns focus to where it was before, and that row is gone.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

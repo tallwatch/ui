@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, House, LayoutDashboard } from "@tallwatch/ui/icons";
+import { Check, Code, House, Layers, LayoutDashboard } from "@tallwatch/ui/icons";
 import { Icon, type IconRef } from "@tallwatch/ui/icons/icon";
 import {
   DropdownMenu,
@@ -12,25 +12,22 @@ import {
 } from "@tallwatch/ui/primitives/dropdown-menu";
 import { SidebarMenuButton, SidebarMenuItem } from "@tallwatch/ui/primitives/sidebar";
 import Link from "next/link";
-import { type CatalogEntry, COMPONENTS, FOUNDATION_PAGES } from "./registry";
+import { GET_STARTED } from "./get-started/pages";
+import { COMPONENTS, FOUNDATION_PAGES, type Page } from "./registry";
+import { HOOK_PAGES } from "./registry-hooks";
 
 type NavItem = { href: string; name: string };
 export type NavGroup = { label: string; icon: IconRef; items: NavItem[] };
 
-const item = (entry: CatalogEntry): NavItem => ({
-  href: `/${entry.slug}`,
-  name: entry.name,
-});
+const item = (page: Page): NavItem => ({ href: `/${page.slug}`, name: page.name });
 
-// No categories: the overview and foundations to start, then every component A to Z.
+// Get started, the foundations, then every component and hook A to Z, with no categories.
 // The icon stands for the group in the collapsed rail.
 export const GROUPS: NavGroup[] = [
-  {
-    label: "Start here",
-    icon: House,
-    items: [{ href: "/", name: "Overview" }, ...FOUNDATION_PAGES.map(item)],
-  },
+  { label: "Get started", icon: House, items: [{ href: "/", name: "Overview" }, ...GET_STARTED.map(item)] },
+  { label: "Foundations", icon: Layers, items: FOUNDATION_PAGES.map(item) },
   { label: "Components", icon: LayoutDashboard, items: COMPONENTS.map(item) },
+  { label: "Hooks", icon: Code, items: HOOK_PAGES.map(item) },
 ];
 
 export const PAGE_COUNT = GROUPS.reduce((n, g) => n + g.items.length, 0);

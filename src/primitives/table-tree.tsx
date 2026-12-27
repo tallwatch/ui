@@ -1,6 +1,6 @@
 "use client"
 
-import type * as React from "react"
+import * as React from "react"
 import { ChevronRight } from "@tallwatch/ui/icons"
 import { Icon } from "@tallwatch/ui/icons/icon"
 import { cn } from "@tallwatch/ui/lib/cn"
@@ -20,6 +20,7 @@ const GUIDE = "pointer-events-none absolute inset-y-0 start-4 w-8"
 
 function TableTreeCell({ expanded, onExpandedChange, branch, children, ...props }: TreeCellProps) {
   const parent = expanded !== undefined
+  const id = React.useId()
   return (
     <TableCell data-slot="table-tree-cell" className="relative" {...props}>
       {branch ? (
@@ -44,8 +45,10 @@ function TableTreeCell({ expanded, onExpandedChange, branch, children, ...props 
         {parent ? (
           <button
             type="button"
+            id={id}
             aria-expanded={expanded}
             aria-label={expanded ? "Collapse" : "Expand"}
+            aria-labelledby={`${id} ${id}-row`}
             className="flex size-4 shrink-0 items-center justify-center rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:transition-transform aria-expanded:[&_svg]:rotate-90"
             onClick={(e) => {
               e.stopPropagation()
@@ -57,7 +60,9 @@ function TableTreeCell({ expanded, onExpandedChange, branch, children, ...props 
         ) : (
           <span aria-hidden className={branch ? "w-8 shrink-0" : "w-4 shrink-0"} />
         )}
-        {children}
+        <div id={`${id}-row`} className="contents">
+          {children}
+        </div>
       </div>
     </TableCell>
   )

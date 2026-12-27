@@ -1,0 +1,29 @@
+## Durations
+
+A longer distance takes a longer time. Leaving is never slower than arriving.
+
+<Durations />
+
+## Easing
+
+Use `ease-out`, which the theme sets to `cubic-bezier(0.23, 1, 0.32, 1)`.
+
+## Popups
+
+Dialogs, menus and popovers fade in and grow from 95%. A new popup uses the same classes: `data-open:animate-in` and `data-closed:animate-out`.
+
+## Reduced motion
+
+Add `motion-reduce:transition-none` to anything that moves. For someone who asks the system for less motion, the components change as follows.
+
+| Motion | With reduced motion |
+| --- | --- |
+| Skeleton pulses, sliding indicators, button presses and the slide of a sheet | Stop. |
+| Fades of dialogs, menus and tooltips, and color changes | Stay. |
+| Spinners | Turn at half speed. |
+
+## Best practices
+
+- Animate only what changed state, such as a menu that opens.
+- Keep durations under 250ms, and use 300ms only for sheets.
+- Do not animate the result of a keyboard shortcut.

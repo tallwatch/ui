@@ -44,6 +44,17 @@ function vars(block: CssValue | undefined): Record<string, string> {
   return out;
 }
 
+// `shadcn init` writes its own scale over Tailwind's; these are Tailwind's, which the components are drawn for.
+const RADIUS = {
+  "radius-sm": "0.25rem",
+  "radius-md": "0.375rem",
+  "radius-lg": "0.5rem",
+  "radius-xl": "0.75rem",
+  "radius-2xl": "1rem",
+  "radius-3xl": "1.5rem",
+  "radius-4xl": "2rem",
+};
+
 /** theme.css as a shadcn theme item: tokens as cssVars, everything else (imports, utilities, base layer) as css. */
 export async function themeItem(cssPath: string, dependencies: string[]) {
   const css = (await readFile(cssPath, "utf8")).replace(/\/\*[\s\S]*?\*\//g, "");
@@ -55,7 +66,7 @@ export async function themeItem(cssPath: string, dependencies: string[]) {
     title: "Theme",
     description: "Tallwatch's colour and status tokens, base layer and the Paper Mono import.",
     dependencies,
-    cssVars: { theme: vars(theme), light: vars(light), dark: vars(dark) },
+    cssVars: { theme: { ...vars(theme), ...RADIUS }, light: vars(light), dark: vars(dark) },
     css: rest,
   };
 }

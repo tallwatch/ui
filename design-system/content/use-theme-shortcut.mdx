@@ -1,0 +1,40 @@
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useThemeShortcut } from "@/hooks/use-theme-shortcut";
+```
+
+```tsx
+const { setTheme } = useTheme();
+useThemeShortcut(setTheme);
+```
+
+`useTheme` comes from `next-themes`. Any function that takes `light` or `dark` works.
+
+## Best practices
+
+- Call the hook once, near the root of the app.
+- Give people a button for the theme too, because touch screens have no keys.
+- Show the key in a [Kbd](/kbd) from `THEME_SHORTCUT`, so the hint and the key stay the same.
+
+## Accessibility
+
+- The hook ignores the key while someone types, and together with Ctrl, Alt, Shift or Cmd.
+
+## API reference
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `setTheme` | `(theme: "light" \| "dark") => void` | Receives the theme to switch to. The hook reads the current one from the `dark` class on `html`. |
+
+### Constants
+
+| Name | Value | Description |
+| --- | --- | --- |
+| `THEME_SHORTCUT` | `D` | The key, for a hint on the screen. |

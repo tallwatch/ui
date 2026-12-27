@@ -1,0 +1,24 @@
+## AGENTS.md
+
+Add these lines to `AGENTS.md`, so a coding agent reads the catalog before it writes UI.
+
+```markdown
+UI in this project uses the Tallwatch design system (https://ui.tallwatch.com).
+Before writing UI, fetch https://ui.tallwatch.com/llms.txt and read the entry of each
+component you use: its usage, its best practices and its props.
+Never put className on a design-system component; use its props, or a plain wrapper
+element for layout.
+```
+
+## Plain text
+
+[/llms.txt](https://ui.tallwatch.com/llms.txt) holds every component page in one file. **Copy page** at the top of a page copies that page as Markdown, with the code of its examples.
+
+## Lint rules
+
+`lint/practices.ts` in the [public repository](https://github.com/tallwatch/ui) holds our rules for oxlint. With shadcn's own lint, they check that:
+
+- An icon-only button has an `aria-label`.
+- A button that shows its own progress is an [Action button](/action-button).
+- Every input, select, switch and checkbox has a name.
+- No component has a `className`.

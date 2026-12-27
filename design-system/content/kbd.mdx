@@ -1,0 +1,63 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+```
+
+```tsx
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Composition
+
+```text
+KbdGroup
+├── Kbd
+└── Kbd
+```
+
+## Icons
+
+Put the name of the key in `sr-only` text beside the icon, because screen readers skip the icon.
+
+<Example file="keys-with-icons" />
+
+## Menu
+
+Put the `Kbd` last in a `DropdownMenuItem`. The menu aligns it right, and hides it on touch screens.
+
+<Example file="in-a-menu" />
+
+## Platform keys
+
+Show Cmd on a Mac and Ctrl elsewhere. Point at the button to see the keys.
+
+<Example file="for-the-readers-computer" />
+
+## Best practices
+
+- Use one `Kbd` per key, and a `KbdGroup` around the keys of one shortcut.
+- Listen for the keys in your own code. `Kbd` only shows them.
+- Give every shortcut a control that runs the same action.
+- Use a [Code block](/code-block) for a command or a value people copy.
+- Use a [Badge](/badge) for a tag or a state.
+
+## Accessibility
+
+- Set `aria-keyshortcuts` on the control that the keys run.
+- Use `sr-only` text to name a key. Screen readers may ignore an `aria-label` on a `Kbd`.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

@@ -8,19 +8,16 @@ const FADE = { duration: 120, easing: "ease-out" }
 function AnimatedNumber({
   value,
   format,
-  prefix,
   suffix,
 }: {
   value: number
   format?: Format
-  prefix?: string
   suffix?: string
 }) {
   return (
     <NumberFlow
       value={value}
       format={format}
-      prefix={prefix}
       suffix={suffix}
       locales="en-US"
       transformTiming={ROLL}

@@ -1,0 +1,84 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+```
+
+```tsx
+<RadioGroup aria-label="Billing cycle" defaultValue="year">
+  <Label>
+    <RadioGroupItem value="year" /> Yearly
+  </Label>
+  <Label>
+    <RadioGroupItem value="month" /> Monthly
+  </Label>
+</RadioGroup>
+```
+
+## Composition
+
+```text
+RadioGroup
+└── Field
+    ├── RadioGroupItem
+    └── FieldLabel
+
+RadioGroup
+└── FieldLabel
+    └── Field
+        ├── FieldTitle
+        └── RadioGroupItem
+```
+
+## Cards
+
+Wrap each `Field` in a `FieldLabel` to make a card.
+
+<Example file="cards" />
+
+## Descriptions
+
+Put the label and a `FieldDescription` beside the item. Name the group with a `FieldLegend`.
+
+<Example file="in-a-form" />
+
+## Disabled
+
+Set `disabled` on one item, or on the group to turn off every option.
+
+<Example file="disabled" />
+
+## Best practices
+
+- Wrap each [Field](/field) in a `FieldLabel` to make a card that people can click anywhere.
+- Show the detail people choose by, such as the price, on every option.
+- Start with one option picked, the one most people want.
+- Use a [Segmented control](/toggle-group) for short options with no detail.
+- Use a [Select](/select) for five options or more.
+- Use a [Checkbox](/checkbox) when people can pick several.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves to the picked option, or to the first when nothing is picked. |
+| <Kbd>Down</Kbd> <Kbd>Right</Kbd> | Picks the next option. |
+| <Kbd>Up</Kbd> <Kbd>Left</Kbd> | Picks the previous option. |
+| <Kbd>Space</Kbd> | Picks the focused option. |
+
+- Name the group with `aria-label`, or point `aria-labelledby` at its legend.
+- Give every option a label, around it or linked to its `id`.
+- Start nothing slow or final from `onValueChange`, because the arrow keys pick as they move.
+- Say on the page why an option is off. The arrow keys skip it.
+
+## API reference
+
+Other props pass through to [Base UI Radio Group](https://base-ui.com/react/components/radio-group).
+
+<Props />

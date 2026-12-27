@@ -1,0 +1,77 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar";
+```
+
+```tsx
+<Avatar>
+  <AvatarImage src="/alex.jpg" alt="Alex Morgan" />
+  <AvatarFallback>Alex Morgan</AvatarFallback>
+</Avatar>
+```
+
+## Composition
+
+```text
+Avatar
+├── AvatarImage
+└── AvatarFallback
+
+AvatarGroup
+├── Avatar
+└── AvatarGroupCount
+```
+
+## People
+
+Pass the name as the fallback. Each name draws its own face.
+
+<Example file="person" />
+
+## Logo
+
+Set `kind="org"` on the fallback of a workspace or a company. Pass the name even when there is a logo, in case it fails to load.
+
+<Example file="workspace" />
+
+## Favicon
+
+Pass an icon as the fallback of a site, because a name draws a face.
+
+<Example file="favicon" />
+
+## Groups
+
+End the group with `AvatarGroupCount`. Set `role="img"` on `AvatarGroup`, and name the people in `aria-label`.
+
+<Example file="group" />
+
+## Best practices
+
+- Pass the full name as the fallback, so the same person has the same face on every page.
+- Keep every avatar square, for people and logos alike.
+- Use an [Item](/item) for a person or a workspace people pick from a list.
+- Use a [Badge](/badge) for a state.
+
+## Accessibility
+
+- Write the name beside the avatar, and pass `alt=""` to the image so it is not read twice.
+- Set `role="img"` and `aria-label` on `Avatar` when there is no room for the name. A drawn fallback has no name of its own.
+- Wrap the avatar in a link or a button that has a name when it opens something.
+
+## API reference
+
+Other props pass through to [Base UI Avatar](https://base-ui.com/react/components/avatar).
+
+<Props />

@@ -7,7 +7,7 @@ import { cn } from "@tallwatch/ui/lib/cn"
 const ALIGN = { start: "text-left", center: "text-center", end: "text-right" } as const
 const TONE = { default: "", muted: "text-muted-foreground" } as const
 const WIDTH = { auto: "", shrink: "w-0", xs: "w-10", md: "w-40", fill: "min-w-48" } as const
-const WRAP = { normal: "whitespace-normal", anywhere: "whitespace-normal wrap-break-word" } as const
+const WRAP = { normal: "whitespace-normal", anywhere: "min-w-48 whitespace-normal wrap-anywhere" } as const
 const WEIGHT = { medium: "font-medium" } as const
 
 export type ColumnStyle = {
@@ -80,11 +80,9 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
 function TableRow({
   className,
   interactive = false,
-  defer = false,
   ...props
 }: React.ComponentProps<"tr"> & {
   interactive?: boolean
-  defer?: boolean
 }) {
   return (
     <tr
@@ -92,7 +90,6 @@ function TableRow({
       className={cn(
         "border-b border-border transition-colors duration-120 ease-out hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted data-selected:bg-muted",
         interactive && "cursor-pointer",
-        defer && "[contain-intrinsic-size:auto_3.25rem] [content-visibility:auto]",
         className
       )}
       {...props}

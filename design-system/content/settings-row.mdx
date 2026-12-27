@@ -1,0 +1,77 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { SettingsGroup, SettingsRow } from "@/components/ui/settings-row";
+import { Switch } from "@/components/ui/switch";
+```
+
+```tsx
+<SettingsGroup>
+  <SettingsRow
+    label="Weekly report"
+    description="An email every Monday."
+    htmlFor="weekly-report"
+  >
+    <Switch id="weekly-report" />
+  </SettingsRow>
+</SettingsGroup>
+```
+
+## Composition
+
+```text
+SettingsGroup
+└── SettingsRow
+    └── Switch
+```
+
+## Panel
+
+Set `inset` on the group, so the lines between rows reach the edges of the panel.
+
+<Example file="in-a-panel" wide />
+
+## Disabled
+
+Say why the setting is off in `disabledReason`. It does not disable the control, so set `disabled` there too.
+
+<Example file="not-available" wide />
+
+## Avatars and badges
+
+Pass an avatar or icon as `media`, and put a badge after the name in `label`.
+
+<Example file="people" wide />
+
+## Read-only values
+
+Put the value in `description`. Wrap a long ID in a `break-all` span, or it is wider than a phone.
+
+<Example file="read-only-values" wide />
+
+## Best practices
+
+- Keep each row to one setting.
+- Describe what the setting changes, in one line.
+- Set `inset` on the group and `padding="none"` on `PanelContent` when the rows are in a panel.
+- Use a [Field](/field) for a form with one Save button.
+- Use an [Item](/item) for a list of things, such as channels.
+
+## Accessibility
+
+- Set `htmlFor` to the `id` of a switch, select or input. It names the control and links the description to it.
+- Leave `htmlFor` out for a button, which its own text names.
+- Add an `aria-label` that names the row when several rows have the same button.
+- Put a heading or a panel title above the group, which has no name of its own.
+
+## API reference
+
+Other props of `SettingsGroup` pass through to the element it renders. `SettingsRow` takes only the props listed here.
+
+<Props />

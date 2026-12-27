@@ -1,0 +1,49 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+```
+
+```tsx
+<div className="h-4 w-32">
+  <Skeleton />
+</div>
+```
+
+## Values
+
+Put a `Skeleton` in the place of each value, and keep the labels on the page.
+
+<Example file="values-in-a-panel" wide />
+
+## List rows
+
+Draw one block for each part of a row, at the height of a real row. Vary the width of the names.
+
+<Example file="list-rows" />
+
+## Best practices
+
+- Wrap it in an element the size of the content it replaces. It fills that element, and shows nothing when the element has no height.
+- Keep labels and headings as real text, and replace only the values.
+- Update it in the same change as the layout it stands in for.
+- Show an [Empty](/empty) state when the request fails or finds nothing.
+- Use a [Chart skeleton](/chart-skeleton) for a chart.
+- Use a [Spinner](/spinner) for a short wait with no shape to hold.
+
+## Accessibility
+
+- Set `aria-busy` on the part of the page that loads.
+- Say when loading starts and ends in a `role="status"` element. Screen readers find nothing in the skeleton.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

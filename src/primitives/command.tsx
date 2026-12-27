@@ -45,14 +45,14 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         className="top-20 translate-y-0 rounded-xl p-0 data-open:animate-none data-closed:animate-none sm:max-w-xl **:data-[slot=command-list]:h-80 **:data-[slot=command-list]:max-h-[60svh]"
         showCloseButton={false}
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         {children}
       </DialogContent>
     </Dialog>

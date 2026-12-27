@@ -8,7 +8,7 @@ The design system behind [Tallwatch](https://tallwatch.com): React components, t
 - `src/lib/theme.css` – the colour tokens and base layer. Type sizes, radius, shadows and motion are Tailwind's and shadcn's built-ins.
 - `src/icons/` – Solar Line Duotone icons under lucide's names, rendered through `<Icon>`.
 - `src/hooks/` – media query, mobile, theme shortcut, copy to clipboard, highlighted code.
-- `design-system/` – the Next.js site at ui.tallwatch.com, with a specimen and usage rules for every primitive.
+- `design-system/` – the Next.js site at ui.tallwatch.com, with examples, props and usage rules for every primitive.
 - `lint/` – the rules `pnpm lint:ui` enforces on every use of a primitive.
 
 ## Using it

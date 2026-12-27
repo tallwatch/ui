@@ -55,20 +55,12 @@ export {
 export {
   CheckCircleIcon as CircleCheck,
   CheckCircleIcon as CircleCheckIcon,
-  CheckCircleIcon as StatusOk,
 } from "@solar-icons/react/line-duotone/check-circle";
 export { CheckSquareIcon as SquareCheck } from "@solar-icons/react/line-duotone/check-square";
-export {
-  ChevronsUpDownIcon as ChevronsUpDown,
-  ChevronsUpDownIcon,
-} from "@solar-icons/react/line-duotone/chevrons-up-down";
-export { CircleIcon } from "@solar-icons/react/line-duotone/circle";
+export { ChevronsUpDownIcon as ChevronsUpDown } from "@solar-icons/react/line-duotone/chevrons-up-down";
 export { CircleDashedIcon as CircleDashed } from "@solar-icons/react/line-duotone/circle-dashed";
 export { ClipboardCheckIcon as NavAudit } from "@solar-icons/react/line-duotone/clipboard-check";
-export {
-  ClockCircleIcon as Clock,
-  ClockCircleIcon as StatusClock,
-} from "@solar-icons/react/line-duotone/clock-circle";
+export { ClockCircleIcon as Clock } from "@solar-icons/react/line-duotone/clock-circle";
 export {
   CloseIcon as X,
   CloseIcon as XIcon,
@@ -78,19 +70,12 @@ export {
   CloseCircleIcon as OctagonXIcon,
 } from "@solar-icons/react/line-duotone/close-circle";
 export { CloudIcon as Cloud } from "@solar-icons/react/line-duotone/cloud";
-export { CloudOffIcon as CloudOff } from "@solar-icons/react/line-duotone/cloud-off";
 export { CodeIcon as Code } from "@solar-icons/react/line-duotone/code";
 export { CookieIcon as Cookie } from "@solar-icons/react/line-duotone/cookie";
-export {
-  CopyIcon as Copy,
-  CopyIcon,
-} from "@solar-icons/react/line-duotone/copy";
+export { CopyIcon as Copy } from "@solar-icons/react/line-duotone/copy";
 export { CpuIcon as Cpu } from "@solar-icons/react/line-duotone/cpu";
 export { CrownIcon as Crown } from "@solar-icons/react/line-duotone/crown";
-export {
-  DangerCircleIcon as CircleAlert,
-  DangerCircleIcon as StatusAlert,
-} from "@solar-icons/react/line-duotone/danger-circle";
+export { DangerCircleIcon as CircleAlert } from "@solar-icons/react/line-duotone/danger-circle";
 export {
   DangerTriangleIcon as NavIncidents,
   DangerTriangleIcon as TriangleAlert,
@@ -101,14 +86,11 @@ export { DisketteIcon as Save } from "@solar-icons/react/line-duotone/diskette";
 export { DocumentTextIcon as ScrollText } from "@solar-icons/react/line-duotone/document-text";
 export { NotebookIcon as Notebook } from "@solar-icons/react/line-duotone/notebook";
 export { DollarIcon as CircleDollarSignIcon } from "@solar-icons/react/line-duotone/dollar";
-export { DoubleAltArrowLeftIcon as ChevronsLeftIcon } from "@solar-icons/react/line-duotone/double-alt-arrow-left";
-export { DoubleAltArrowRightIcon as ChevronsRightIcon } from "@solar-icons/react/line-duotone/double-alt-arrow-right";
 export { DownloadIcon as Download } from "@solar-icons/react/line-duotone/download";
 export { EyeIcon as Eye } from "@solar-icons/react/line-duotone/eye";
 export { EyeClosedIcon as EyeOff } from "@solar-icons/react/line-duotone/eye-closed";
 export { FileIcon as File } from "@solar-icons/react/line-duotone/file";
 export { FileSendIcon as FileUp } from "@solar-icons/react/line-duotone/file-send";
-export { FilterIcon as Funnel } from "@solar-icons/react/line-duotone/filter";
 export { ForbiddenCircleIcon as Ban } from "@solar-icons/react/line-duotone/forbidden-circle";
 export {
   GalleryIcon as Image,
@@ -124,14 +106,8 @@ export {
   GlobalIcon as NavStatusPages,
 } from "@solar-icons/react/line-duotone/global";
 export { GraphIcon as ChartLine } from "@solar-icons/react/line-duotone/graph";
-export {
-  GraphUpIcon as TrendingUp,
-  GraphUpIcon as TrendingUpIcon,
-} from "@solar-icons/react/line-duotone/graph-up";
-export {
-  GripVerticalIcon as GripVertical,
-  GripVerticalIcon,
-} from "@solar-icons/react/line-duotone/grip-vertical";
+export { GraphUpIcon as TrendingUpIcon } from "@solar-icons/react/line-duotone/graph-up";
+export { GripVerticalIcon as GripVertical } from "@solar-icons/react/line-duotone/grip-vertical";
 export {
   HamburgerMenuIcon as Menu,
   HamburgerMenuIcon as MenuIcon,
@@ -159,15 +135,8 @@ export {
   LetterIcon as Mail,
   LetterIcon as MailIcon,
 } from "@solar-icons/react/line-duotone/letter";
-export {
-  LinkIcon as Link,
-  LinkIcon,
-} from "@solar-icons/react/line-duotone/link";
-export {
-  LoaderIcon as Loader2Icon,
-  LoaderIcon as LoaderCircle,
-  LoaderIcon as LoaderCircleIcon,
-} from "@solar-icons/react/line-duotone/loader";
+export { LinkIcon as Link } from "@solar-icons/react/line-duotone/link";
+export { LoaderIcon as Loader2Icon } from "@solar-icons/react/line-duotone/loader";
 export { LockIcon as Lock } from "@solar-icons/react/line-duotone/lock";
 export {
   Logout2Icon as LogOut,
@@ -182,12 +151,7 @@ export {
   MegaphoneIcon as Megaphone,
   MegaphoneIcon,
 } from "@solar-icons/react/line-duotone/megaphone";
-export { MentionCircleIcon as AtSign } from "@solar-icons/react/line-duotone/mention-circle";
-export {
-  MenuDotsIcon as Ellipsis,
-  MenuDotsIcon as EllipsisIcon,
-  MenuDotsIcon as MoreHorizontalIcon,
-} from "@solar-icons/react/line-duotone/menu-dots";
+export { MenuDotsIcon as Ellipsis } from "@solar-icons/react/line-duotone/menu-dots";
 export { MenuDotsVerticalIcon as EllipsisVertical } from "@solar-icons/react/line-duotone/menu-dots-vertical";
 export {
   MinusIcon as Minus,
@@ -228,11 +192,7 @@ export {
   QuestionCircleIcon as NavHelp,
 } from "@solar-icons/react/line-duotone/question-circle";
 export { QuoteIcon as Quote } from "@solar-icons/react/line-duotone/quote";
-export { RadarIcon as Radar } from "@solar-icons/react/line-duotone/radar";
-export {
-  RefreshIcon as RefreshCcw,
-  RefreshIcon as RefreshCw,
-} from "@solar-icons/react/line-duotone/refresh";
+export { RefreshIcon as RefreshCw } from "@solar-icons/react/line-duotone/refresh";
 export { Reply2Icon as CornerDownLeft } from "@solar-icons/react/line-duotone/reply-2";
 export { RepeatIcon as Repeat } from "@solar-icons/react/line-duotone/repeat";
 export { RocketIcon as Rocket } from "@solar-icons/react/line-duotone/rocket";
@@ -263,7 +223,6 @@ export { StationIcon as Radio } from "@solar-icons/react/line-duotone/station";
 export { StopwatchIcon as Timer } from "@solar-icons/react/line-duotone/stopwatch";
 export { SunIcon as Sun, SunIcon } from "@solar-icons/react/line-duotone/sun";
 export { TabletIcon as Tablet } from "@solar-icons/react/line-duotone/tablet";
-export { TextFieldIcon as TextCursorInput } from "@solar-icons/react/line-duotone/text-field";
 export { TransferVerticalIcon as ArrowDownUp } from "@solar-icons/react/line-duotone/transfer-vertical";
 export { TrashBinTrashIcon as Trash2 } from "@solar-icons/react/line-duotone/trash-bin-trash";
 export { TuningSquare2Icon as Maintenance } from "@solar-icons/react/line-duotone/tuning-square-2";
@@ -281,7 +240,6 @@ export {
   UsersGroupRoundedIcon as Users,
   UsersGroupRoundedIcon as UsersIcon,
 } from "@solar-icons/react/line-duotone/users-group-rounded";
-export { VolumeLoudIcon as Volume2 } from "@solar-icons/react/line-duotone/volume-loud";
 export { WiFiRouterIcon as Router } from "@solar-icons/react/line-duotone/wi-fi-router";
 export {
   WidgetIcon as LayoutDashboard,

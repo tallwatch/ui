@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { COMPONENTS } from "../design-system/src/components/catalog/registry.ts";
+import { CATALOG } from "../design-system/src/components/catalog/registry.ts";
 import { themeItem } from "./theme-item.mts";
 
 const PKG = fileURLToPath(new URL("../", import.meta.url));
@@ -62,10 +62,12 @@ export async function buildRegistry(outDir: string) {
   const pinned = (name: string) =>
     pkg.dependencies[name] ? `${name}@${pkg.dependencies[name]}` : name;
   const primitives = path.join(PKG, "src/primitives");
-  const queue = (await readdir(primitives)).map((f) => path.join(primitives, f));
+  const hooks = path.join(PKG, "src/hooks");
+  const filesIn = async (dir: string) => (await readdir(dir)).map((f) => path.join(dir, f));
+  const queue = [...(await filesIn(primitives)), ...(await filesIn(hooks))];
   const items = new Map<string, Record<string, unknown>>();
   const sources = new Map<string, string>();
-  const purpose = new Map(COMPONENTS.map((entry) => [entry.slug, entry.purpose]));
+  const purpose = new Map(CATALOG.map((entry) => [entry.slug, entry.purpose]));
   const themeUrl = `${BASE}/theme.json`;
   while (queue.length) {
     const src = queue.shift() as string;

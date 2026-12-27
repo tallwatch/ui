@@ -1,0 +1,80 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import {
+  ActionButton,
+  type ActionState,
+} from "@/components/ui/action-button";
+```
+
+```tsx
+const [state, setState] = useState<ActionState>("idle");
+
+async function send() {
+  setState("pending");
+  const sent = await fetch("/api/test-alert", { method: "POST" }).then(
+    (response) => response.ok,
+    () => false,
+  );
+  setState(sent ? "success" : "error");
+}
+
+<ActionButton
+  state={state}
+  pendingLabel="Sending"
+  successLabel="Alert sent"
+  errorLabel="Not sent"
+  onClick={send}
+>
+  Send test alert
+</ActionButton>
+```
+
+## Request
+
+Set `state` as the request moves along. It returns to the first label by itself.
+
+<Example file="sends-a-request" />
+
+## Failed request
+
+Set `state` to `error`, and give the reason in a [toast](/sonner). The next press tries again.
+
+<Example file="when-it-fails" />
+
+## Form
+
+Set `type="submit"`. Add `focusableWhenDisabled`, so the button keeps focus when it turns off after the save.
+
+<Example file="in-an-edit-form" />
+
+## Best practices
+
+- Keep every label short. The widest one sets the width of the button.
+- Pass the `status` of a TanStack Query mutation to `state` as it is.
+- Leave the button enabled while the request runs. It ignores presses and keeps focus.
+- Disable it in an edit form until something changes, and say beside it what is missing.
+- Confirm a destructive action in an [Alert dialog](/alert-dialog), and put this button there.
+- Use a [Button](/button) when nothing is sent, such as to open a dialog.
+- Use a [Copy button](/copy-button) to copy a value, and a [Switch](/switch) for a setting that saves at once.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Runs the action. While it is pending, nothing happens. |
+
+- Write labels that make sense alone, such as Alert sent. Screen readers announce each one as it appears.
+
+## API reference
+
+Other props pass through to [Button](/button).
+
+<Props />

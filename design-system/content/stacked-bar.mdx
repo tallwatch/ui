@@ -1,0 +1,76 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { StackedBar } from "@/components/ui/stacked-bar";
+```
+
+```tsx
+const segments = [
+  {
+    key: "dns",
+    label: "DNS",
+    value: 11,
+    display: "11 ms",
+    fill: "bg-chart-1",
+  },
+  {
+    key: "wait",
+    label: "Wait",
+    value: 92,
+    display: "92 ms",
+    fill: "bg-chart-4",
+  },
+];
+
+<StackedBar label="Checkout API request, 103 ms" segments={segments} />
+```
+
+## Numbers beside the bar
+
+Leave out `label` when the numbers are written beside the bar. The bar then has no tooltips, and screen readers skip it.
+
+<Example file="with-numbers" />
+
+## Monitor states
+
+Use `FleetStateBar`, and return a link from `link` to open the monitors in a state.
+
+<Example file="monitors-by-state" wide />
+
+## Columns over time
+
+Use `StackedColumns`, and set `onSelect` to open what is behind a column.
+
+<Example file="checks-over-time" wide />
+
+## Best practices
+
+- Use status colors for states, and chart colors for categories such as timing phases.
+- Write the unit in `display`, because `value` sets only the size.
+- Use a [Usage meter](/usage-meter) for one value against a limit.
+- Use a [Chart](/chart) for exact values or many series.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves through the parts that are links, or into the columns. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves to the previous or next column and shows its tooltip. |
+| <Kbd>Enter</Kbd> | Follows a link, or selects a column. |
+| <Kbd>Space</Kbd> | Selects a column. |
+
+- Write the numbers beside the bar when people need them. The tooltip of a part that is not a link opens only for a pointer.
+- Put the time and every count in the `label` of a column.
+- Leave the links from `render` and `link` empty. The part gives them their name.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

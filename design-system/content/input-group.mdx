@@ -1,0 +1,85 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group";
+```
+
+```tsx
+<InputGroup>
+  <InputGroupInput type="number" aria-label="Timeout in seconds" />
+  <InputGroupAddon align="inline-end">
+    <InputGroupText>seconds</InputGroupText>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## Composition
+
+```text
+InputGroup
+├── InputGroupInput
+└── InputGroupAddon
+    └── InputGroupText
+
+InputGroup
+├── InputGroupInput
+└── InputGroupAddon
+    └── Button
+```
+
+## Unit
+
+Put the unit in an `InputGroupAddon`.
+
+<Example file="with-a-unit" />
+
+## Icon and button
+
+Write an addon after the input, so Tab reaches the input first. Use `align` to pick its side.
+
+<Example file="search" />
+
+## Secret
+
+Swap `type` between `password` and `text`. Set `autoComplete="new-password"`, or the browser may fill in a saved password.
+
+<Example file="secret" />
+
+## Invalid
+
+Set `aria-invalid` on `InputGroupInput`. The whole group draws the error border.
+
+<Example file="fixed-ending" />
+
+## Best practices
+
+- Put a unit or a fixed prefix in an addon. A placeholder disappears when people type.
+- Keep an addon to an icon, a unit or one small button.
+- Use a button only for an action on the value, such as clear, copy or reveal.
+- Use `InputGroupInput` in place of `Input`, or the group shows two borders.
+- Use an [Input](/input) for plain text.
+- Use a [Select](/select) beside the field when people choose the unit.
+
+## Accessibility
+
+- Point a label at the `id` of the input, or pass `aria-label`. The text of an addon is not part of the name.
+- Repeat the unit in the label or the description. Screen readers do not read the addon with the input.
+- Give an icon button an `aria-label`.
+- Move focus to the input when a press removes the button.
+
+## API reference
+
+Other props pass through to [Base UI Input](https://base-ui.com/react/components/input).
+
+<Props />

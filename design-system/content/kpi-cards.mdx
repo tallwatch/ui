@@ -1,0 +1,70 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { KpiGroup, KpiTile } from "@/components/ui/kpi-cards";
+```
+
+```tsx
+<KpiGroup columns={2}>
+  <KpiTile label="Uptime" value={99.95} unit="%" />
+  <KpiTile label="Response" value={310} unit="ms" />
+</KpiGroup>
+```
+
+## Composition
+
+```text
+KpiGroup
+└── KpiTile
+```
+
+## Change over time
+
+Pass `delta` to compare the value with the period before.
+
+<Example file="reliability" wide />
+
+## Rings
+
+Set `meter` when the value is a percentage of a limit. Pass `pct` and `of` to compare it with something else, such as a peak.
+
+<Example file="server-capacity" wide />
+
+## Number formats
+
+Set `valueFormat` to write the value as money or in short form. Use `formatValue` in `delta` for the change.
+
+<Example file="money" wide />
+
+## Loading and no data
+
+Set `pending` while a value loads. Pass `null` when there is no value, and the tile shows a dash.
+
+<Example file="loading-and-missing" wide />
+
+## Best practices
+
+- Show two to four tiles, with only numbers that someone acts on.
+- Fill every row. An empty cell shows as a gray block.
+- Set `higherIsBetter: false` when a drop is good, such as in errors.
+- Set `flatThreshold`, so that a change too small to matter reads as no change.
+- Keep tiles read-only, and put links to the detail in the page around them.
+- Use a [Chart](/chart) for a trend, and a [Usage meter](/usage-meter) for the used share of a plan.
+- Use an [Animated number](/animated-number) for one number in a sentence or a panel.
+
+## Accessibility
+
+- Set `role="group"` on the group, and an `aria-label` with the subject and the period.
+- Show anything important outside `title`. Touch and keyboard users never see it.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

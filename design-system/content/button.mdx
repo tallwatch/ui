@@ -1,0 +1,68 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
+
+```tsx
+<Button variant="outline">Run check</Button>
+```
+
+## With an icon
+
+Set `data-icon="inline-start"` or `data-icon="inline-end"` on the icon to tighten the padding on its side.
+
+<Example file="with-an-icon" />
+
+## Icon only
+
+Use an `icon` size, and name the action in `aria-label`.
+
+<Example file="icon-only" />
+
+## Disabled
+
+Say beside the button what is missing. In a form, set `type="submit"`, because the default is `button`.
+
+<Example file="not-ready-yet" />
+
+## Link
+
+Use `buttonVariants` to give a link the look of a button.
+
+<Example file="opens-a-page" />
+
+## Full width
+
+Set `width="full"`. A label never wraps, so put long text in a `truncate` span.
+
+<Example file="full-width" />
+
+## Best practices
+
+- Use one default button per view, for the main action.
+- Use the small size in toolbars and table rows.
+- Confirm a destructive action in an [Alert dialog](/alert-dialog) before it runs.
+- Use an [Action button](/action-button) for a button that shows the progress of its own request.
+- Use a [Dropdown menu](/dropdown-menu) when several actions compete for one row.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Runs the action. |
+
+- Set `focusableWhenDisabled` on a button that turns off after a press, or keyboard focus is lost.
+- Use `buttonVariants` on a link instead of `render`, which announces the link as a button.
+
+## API reference
+
+Other props pass through to [Base UI Button](https://base-ui.com/react/components/button).
+
+<Props />

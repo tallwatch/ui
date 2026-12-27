@@ -14,6 +14,7 @@
     "./icons/icon": "./src/icons/icon.tsx",
     "./lib/cn": "./src/lib/cn.ts",
     "./lib/theme.css": "./src/lib/theme.css",
+    "./lib/typeset.css": "./src/lib/typeset.css",
     "./hooks/use-copy-to-clipboard": "./src/hooks/use-copy-to-clipboard.ts",
     "./hooks/use-highlighted-code": "./src/hooks/use-highlighted-code.ts",
     "./lib/uptime-days": "./src/lib/uptime-days.ts",

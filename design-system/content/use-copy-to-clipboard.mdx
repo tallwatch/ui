@@ -1,0 +1,38 @@
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+```
+
+```tsx
+const { copy, status } = useCopyToClipboard();
+
+<button onClick={() => copy("INC-204")}>
+  {status === "copied" ? "Copied" : "Copy"}
+</button>;
+```
+
+## Best practices
+
+- Show both results. A browser can refuse to copy.
+- Repeat the result in a `role="status"` element beside the button. Inside the button, it would take away the button's name.
+- Use a [Copy button](/copy-button) unless you need your own button. It has the hook, the icon and the announcement.
+
+## API reference
+
+### Parameters
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `timeout` | `number` | `2000` | Milliseconds until `status` is `idle` again. Pass it in an object. |
+
+### Returns
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `copy` | `(text: string) => Promise<boolean>` | Copies the text and resolves to whether it worked. An empty string does nothing. |
+| `status` | `idle`, `copied` or `error` | The result of the last copy. |

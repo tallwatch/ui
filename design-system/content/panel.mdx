@@ -1,0 +1,86 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Panel,
+  PanelContent,
+  PanelHeader,
+  PanelHeading,
+  PanelTitle,
+} from "@/components/ui/panel";
+```
+
+```tsx
+<Panel>
+  <PanelHeader>
+    <PanelHeading>
+      <PanelTitle>Members</PanelTitle>
+    </PanelHeading>
+  </PanelHeader>
+  <PanelContent>Three people get the alerts.</PanelContent>
+</Panel>
+```
+
+## Composition
+
+```text
+Panel
+├── PanelHeader
+│   ├── PanelHeading
+│   │   ├── PanelTitle
+│   │   └── PanelDescription
+│   └── PanelActions
+├── PanelContent
+└── PanelFooter
+```
+
+## List
+
+Set `padding="none"`, so the rows reach the edges.
+
+<Example file="list" wide />
+
+## Header actions
+
+Put buttons and selects in `PanelActions`, in their `secondary` variant.
+
+<Example file="header-choice" wide />
+
+## Form
+
+Wrap the whole panel in the `form`, so that the buttons in `PanelFooter` belong to it.
+
+<Example file="form" wide />
+
+## No header
+
+Leave out the header when there is nothing to title. Add a second `PanelContent` for a part such as the total.
+
+<Example file="two-bodies" />
+
+## Best practices
+
+- Give the panel a title of a few words, and no description.
+- Set `padding="none"` for tables and lists, so that the rows reach the edges.
+- Set `layout="stack-mobile"` on `PanelActions` when it holds several controls.
+- Keep the panel and its title when there is nothing to show, and put an [Empty](/empty) in the body.
+- Use an [Item](/item) for one thing in a short list.
+- Use an [Alert](/alert) for a message.
+- Use a [Dialog](/dialog) for a task over the page.
+
+## Accessibility
+
+- Give the page an `h1` and an `h2` above the panel, because the title is an `h3`.
+- Set `role="region"` and point `aria-labelledby` at the `id` of the title to make the panel a landmark.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

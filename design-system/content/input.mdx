@@ -1,0 +1,60 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+```
+
+```tsx
+<Input aria-label="Monitor name" placeholder="Storefront" />
+```
+
+## Form
+
+Put the input in a [Field](/field) with a label and a description.
+
+<Example file="in-a-form" />
+
+## Types
+
+Set `type`, because it picks the keyboard on a phone and what the browser checks.
+
+<Example file="types" />
+
+## Invalid
+
+Set `aria-invalid` on the input, and `data-invalid` on its [Field](/field). Type a letter and leave the field.
+
+<Example file="with-an-error" />
+
+## Read-only during a request
+
+Set `readOnly` while the server checks the value. A disabled input loses the focus.
+
+<Example file="while-it-checks" />
+
+## Best practices
+
+- Put an example value in the placeholder, and rules in the description.
+- Set `maxLength` to the limit of your API, and name the limit when people are likely to reach it.
+- Set `autoComplete`, so the browser or a password manager can fill the field.
+- Use a [Textarea](/textarea) for more than one line.
+- Use an [Input group](/input-group) for a unit, an icon or a button inside the field.
+- Use an [Input OTP](/input-otp) for a one-time code.
+- Use a [Select](/select) for a value from a known list.
+
+## Accessibility
+
+- Point a label at the `id` of the input, or pass `aria-label`. The placeholder is not a name.
+- Say what is wrong in a `FieldError`. `aria-invalid` tells screen readers only that something is.
+
+## API reference
+
+Other props pass through to [Base UI Input](https://base-ui.com/react/components/input).
+
+<Props />

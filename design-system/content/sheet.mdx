@@ -1,0 +1,102 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+```
+
+```tsx
+<Sheet>
+  <SheetTrigger render={<Button variant="outline" />}>
+    Open check
+  </SheetTrigger>
+  <SheetContent>
+    <SheetHeader>
+      <SheetTitle>Check from Frankfurt</SheetTitle>
+      <SheetDescription>Storefront, 13:58:04</SheetDescription>
+    </SheetHeader>
+    <p className="px-4">Answered 200 in 182 ms.</p>
+  </SheetContent>
+</Sheet>
+```
+
+## Composition
+
+```text
+Sheet
+├── SheetTrigger
+└── SheetContent
+    ├── SheetHeader
+    │   ├── SheetTitle
+    │   └── SheetDescription
+    └── SheetClose
+
+Sheet
+├── SheetTrigger
+└── SheetContent
+    └── SheetHeader
+        ├── SheetTitle
+        └── SheetClose
+```
+
+## Row detail
+
+Use one sheet for every row, and set its content when a row is pressed.
+
+<Example file="row-detail" />
+
+## Long form
+
+Give the fields `min-h-0 flex-1 overflow-y-auto` to keep Save in view. Set `disablePointerDismissal`, so a click outside cannot discard the form.
+
+<Example file="a-long-form" />
+
+## Buttons in the header
+
+Set `layout="row"` on the header and `showCloseButton={false}` on the content. Put `SheetClose` last in the row.
+
+<Example file="buttons-in-the-header" />
+
+## Loading
+
+Show the title at once and a [Skeleton](/skeleton) for the rest. Fetch in a child of `SheetContent`, which mounts when the sheet opens.
+
+<Example file="while-it-loads" />
+
+## Best practices
+
+- Show the detail of a row beside the list on a wide screen, and in a sheet on a narrow one.
+- Keep the list in place behind the sheet, so people return to where they were.
+- Keep the last row in state after the sheet closes, or it goes blank while it slides away.
+- Use a [Dialog](/dialog) for a short form or one question.
+- Use a [Popover](/popover) for a few lines about one thing.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the sheet from its trigger. |
+| <Kbd>Tab</Kbd> | Moves through the controls without leaving the sheet. |
+| <Kbd>Esc</Kbd> | Closes the sheet, unless `onOpenChange` refuses. |
+
+- Give every sheet a `SheetTitle`, or pass `aria-label` to `SheetContent`.
+- Add an `aria-label` to an icon button of your own in `SheetClose`.
+- Add `tabIndex={0}` and a name to a scrolling part with no controls, or the keyboard cannot scroll it.
+
+## API reference
+
+Other props pass through to [Base UI Dialog](https://base-ui.com/react/components/dialog).
+
+<Props />

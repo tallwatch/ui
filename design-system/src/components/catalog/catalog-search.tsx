@@ -73,7 +73,7 @@ export function CatalogSearch() {
       </SidebarMenuButton>
 
       <CommandDialog open={open} onOpenChange={onOpenChange} title="Search" description="Find a page">
-        <Command>
+        <Command label="Search pages">
           <CommandInput
             placeholder={`Find in ${PAGE_COUNT} pages`}
             value={query}

@@ -1,0 +1,72 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { CopyButton } from "@/components/ui/copy-button";
+```
+
+```tsx
+<CopyButton
+  value="status.harborpine.example"
+  aria-label="Copy host name"
+/>
+```
+
+## Beside a value
+
+Leave out the children for an icon button, and pass `aria-label`.
+
+<Example file="beside-a-value" />
+
+## Value as the button
+
+Set `layout="value"` for a short value, so people see what they copy. A long value is cut on screen and copied whole.
+
+<Example file="the-value-as-the-button" />
+
+## Label
+
+Pass a label as `children` when the value is too long to show.
+
+<Example file="with-a-label" />
+
+## Input group
+
+Use `size="icon-xs"` and `variant="ghost"` inside an `InputGroupAddon`.
+
+<Example file="in-a-field" />
+
+## Disabled
+
+Set `disabled` until there is a value. Pressing the button with an empty `value` does nothing.
+
+<Example file="nothing-to-copy-yet" />
+
+## Best practices
+
+- Put the button right next to the value it copies.
+- Say in the label what lands on the clipboard.
+- Leave out a toast, because the button confirms the copy itself.
+- Use a [Code block](/code-block) for a command or a payload that people also read.
+- Use a [Button](/button) for any other action.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Copies the value. |
+
+- Pass `aria-label` to an icon-only button, such as Copy webhook secret.
+- Pass `aria-label` in the value layout when the value alone says too little.
+- Translate Copied and Copy failed in the component file. Both texts are fixed in English.
+
+## API reference
+
+Other props pass through to [Button](/button).
+
+<Props />

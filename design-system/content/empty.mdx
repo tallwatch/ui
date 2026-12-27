@@ -1,0 +1,86 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty";
+```
+
+```tsx
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>No monitors yet</EmptyTitle>
+    <EmptyDescription>Watch a website or an API.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>New monitor</Button>
+  </EmptyContent>
+</Empty>
+```
+
+## Composition
+
+```text
+Empty
+├── EmptyHeader
+│   ├── EmptyMedia
+│   ├── EmptyTitle
+│   └── EmptyDescription
+└── EmptyContent
+
+Empty
+├── EmptyWall
+├── EmptyHeader
+│   ├── EmptyTitle
+│   └── EmptyDescription
+└── EmptyContent
+```
+
+## No matches
+
+Offer to clear the search. Move focus to the search field, because the button goes away with the message.
+
+<Example file="nothing-matches" wide />
+
+## Failed load
+
+Put an [Action button](/action-button) in `EmptyContent`, so people see that the retry runs and when it fails again.
+
+<Example file="failed-to-load" wide />
+
+## In a panel
+
+Set `size="sm"` on `Empty`, and `padding="none"` on `PanelContent`.
+
+<Example file="in-a-panel" />
+
+## Best practices
+
+- Say what is missing in one short title. An empty list and a search with no match need different titles.
+- Offer the next step in `EmptyContent`, such as adding the first monitor. Good news needs no button.
+- Keep `EmptyWall` for the first visit to a page, and use one icon everywhere else.
+- Name what did not load, such as "Couldn't load monitors".
+- Keep loaded data on screen when a refresh fails.
+- Use a [Skeleton](/skeleton) while the content loads.
+- Use an [Alert](/alert) for a problem beside content that is there.
+
+## Accessibility
+
+- Pass `role="status"` when the message replaces content, so screen readers can announce it.
+- Pass `role="heading"` and an `aria-level` to `EmptyTitle` when it is the main message of a page.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

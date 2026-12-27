@@ -38,7 +38,7 @@ function SheetOverlay({ className, ...props }: SheetPrimitive.Backdrop.Props) {
 }
 
 const sheetContentVariants = cva(
-  "fixed inset-y-0 z-50 flex h-full flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition-[opacity,translate] duration-300 ease-out data-ending-style:duration-180 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:translate-none data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:sm:max-w-sm data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:right-0 data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:sm:max-w-sm data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem]",
+  "fixed inset-y-0 z-50 flex h-full flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition-[opacity,translate] duration-300 ease-out data-ending-style:duration-180 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:translate-none! data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:sm:max-w-sm data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:right-0 data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:sm:max-w-sm data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem]",
   {
     variants: {
       variant: {
@@ -58,16 +58,14 @@ function SheetContent({
   side = "right",
   variant = "default",
   showCloseButton = true,
-  container,
   ...props
 }: SheetPrimitive.Popup.Props &
-  Pick<SheetPrimitive.Portal.Props, "container"> &
   VariantProps<typeof sheetContentVariants> & {
     side?: "right" | "left"
     showCloseButton?: boolean
   }) {
   return (
-    <SheetPortal container={container}>
+    <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"

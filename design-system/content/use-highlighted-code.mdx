@@ -1,0 +1,38 @@
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useHighlightedCode } from "@/hooks/use-highlighted-code";
+```
+
+```tsx
+const lines = useHighlightedCode('{ "status": "up" }', "json");
+
+<pre>
+  {lines.map((line, index) => (
+    <div key={index}>{line}</div>
+  ))}
+</pre>;
+```
+
+## Best practices
+
+- Render the lines as they come. The hook returns plain text until the language has loaded, and for a language it does not know.
+- Append to the same string when code streams in. The hook highlights only the new lines.
+- Use a [Code block](/code-block) to show code with a title and a copy button.
+
+## API reference
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `value` | `string` | The code. A line break at the end is dropped. |
+| `language` | `string` | The language, such as `json`, `tsx` or `bash`. |
+
+### Returns
+
+An array of `ReactNode`, one for each line.

@@ -1,3 +1,4 @@
+import { Field as FieldPrimitive } from "@base-ui/react/field";
 import { Label } from "@tallwatch/ui/primitives/label";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -30,8 +31,22 @@ export function SettingsRow({
   disabledReason?: ReactNode;
   children?: ReactNode;
 }) {
+  // Only a named control gets the text: a field describes every input inside it, dialogs included.
+  const Row = htmlFor == null ? "div" : FieldPrimitive.Root;
+  const text = (
+    <div className="text-sm text-pretty text-muted-foreground">
+      {disabledReason == null ? (
+        description
+      ) : (
+        // Spans keep the space between the two in the text Chrome gives screen readers.
+        <>
+          <span>{description}</span> <span>{disabledReason}</span>
+        </>
+      )}
+    </div>
+  );
   return (
-    <div
+    <Row
       data-slot="settings-row"
       data-disabled={disabledReason == null ? undefined : ""}
       className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 in-data-[inset=true]:px-4 in-data-[inset=true]:first:pt-4 in-data-[inset=true]:last:pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
@@ -44,15 +59,10 @@ export function SettingsRow({
           ) : (
             <Label htmlFor={htmlFor}>{label}</Label>
           )}
-          {description == null && disabledReason == null ? null : (
-            <div
-              id={htmlFor == null ? undefined : `${htmlFor}-description`}
-              className="text-sm text-pretty text-muted-foreground"
-            >
-              {description}
-              {description != null && disabledReason != null ? " " : null}
-              {disabledReason}
-            </div>
+          {description == null && disabledReason == null ? null : htmlFor == null ? (
+            text
+          ) : (
+            <FieldPrimitive.Description render={text} />
           )}
         </div>
       </div>
@@ -61,6 +71,6 @@ export function SettingsRow({
           {children}
         </div>
       )}
-    </div>
+    </Row>
   );
 }

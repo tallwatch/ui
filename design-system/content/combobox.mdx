@@ -1,0 +1,126 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+} from "@/components/ui/combobox";
+```
+
+```tsx
+const monitors = ["Storefront", "Checkout API", "Image CDN"];
+
+<Combobox items={monitors} autoHighlight>
+  <ComboboxTrigger aria-label="Monitor">
+    <ComboboxValue placeholder="Select a monitor" />
+  </ComboboxTrigger>
+  <ComboboxContent>
+    <ComboboxInput placeholder="Search monitors" />
+    <ComboboxEmpty>No monitors match.</ComboboxEmpty>
+    <ComboboxList>
+      {(name: string) => (
+        <ComboboxItem key={name} value={name}>
+          {name}
+        </ComboboxItem>
+      )}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+## Composition
+
+```text
+Combobox
+├── ComboboxTrigger
+│   └── ComboboxValue
+└── ComboboxContent
+    ├── ComboboxInput
+    ├── ComboboxEmpty
+    └── ComboboxList
+        └── ComboboxGroup
+            ├── ComboboxLabel
+            └── ComboboxItem
+
+Combobox
+├── ComboboxChips
+│   ├── ComboboxValue
+│   │   └── ComboboxChip
+│   └── ComboboxChipsInput
+└── ComboboxContent
+    ├── ComboboxEmpty
+    └── ComboboxList
+        └── ComboboxItem
+
+ComboboxTagInput
+```
+
+## Custom search
+
+Pass your own matches as `filteredItems` to search more than the label. Search for `Calcutta` to find Kolkata.
+
+<Example file="custom-search" />
+
+## Groups
+
+Pass groups as `items`. The function in `ComboboxList` then receives one group at a time, with only the options that match.
+
+<Example file="in-groups" />
+
+## Multiple values
+
+Set `multiple`, and show each picked value as a `ComboboxChip`.
+
+<Example file="pick-several" />
+
+## Typed values
+
+Use `ComboboxTagInput` when there is no list to pick from. Return `false` from `validate` to refuse a value.
+
+<Example file="typed-tags" />
+
+## Invalid and disabled
+
+Set `aria-invalid` on the trigger and `data-invalid` on the field. Say under a disabled combobox what to do first.
+
+<Example file="refused-and-off" />
+
+## Best practices
+
+- Match on every name people know an item by, such as an abbreviation.
+- Render `ComboboxEmpty` in every list, and say in it what was not found.
+- Set `autoHighlight`, so Enter picks the first match.
+- Use a [Select](/select) for a list that is short enough to read without a search.
+- Use a [Command](/command) to run an action or go to a page.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the list from the trigger. In the list, Enter picks the highlighted option. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Opens the list, then moves through the options. |
+| <Kbd>Esc</Kbd> | Closes the list and keeps the value. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves from the start of the input to the chips and between them. |
+| <Kbd>Backspace</Kbd> | Removes the last chip when the input is empty. `ComboboxTagInput` selects it first and removes it on the second press. |
+
+- Point a `FieldLabel` at the `id` of the trigger, `ComboboxChipsInput` or `ComboboxTagInput`. Without a visible label, pass `aria-label`.
+- Pass `aria-label` to `ComboboxInput` when its placeholder is only a hint.
+- Ignore the reason `escape-key` in `onValueChange` when `multiple` is set, or Esc on a closed list empties the field.
+
+## API reference
+
+Other props pass through to [Base UI Combobox](https://base-ui.com/react/components/combobox).
+
+<Props />

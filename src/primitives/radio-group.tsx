@@ -2,14 +2,10 @@
 
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
-import type * as React from "react"
-import { Check } from "@tallwatch/ui/icons"
-import { Icon } from "@tallwatch/ui/icons/icon"
 import { cn } from "@tallwatch/ui/lib/cn"
 
 const LAYOUT = {
   stack: "grid w-full gap-2.5",
-  wrap: "flex flex-wrap gap-2.5",
   columns: "grid w-full grid-cols-2 gap-2",
 } as const
 
@@ -29,31 +25,8 @@ function RadioGroup({
 
 function RadioGroupItem({
   className,
-  variant = "default",
-  swatch,
   ...props
-}: RadioPrimitive.Root.Props & {
-  variant?: "default" | "swatch"
-  swatch?: string
-}) {
-  if (variant === "swatch") {
-    return (
-      <RadioPrimitive.Root
-        data-slot="radio-group-item"
-        data-variant="swatch"
-        style={{ "--swatch": swatch } as React.CSSProperties}
-        className={cn(
-          "relative grid size-8 shrink-0 place-items-center rounded-full bg-(--swatch) shadow-xs outline-none ring-offset-2 ring-offset-card transition-shadow duration-120 ease-out focus-visible:ring-2 focus-visible:ring-ring data-checked:ring-2 data-checked:ring-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none",
-          className
-        )}
-        {...props}
-      >
-        <RadioPrimitive.Indicator className="text-primary-foreground transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-50 data-starting-style:opacity-0 data-ending-style:scale-50 data-ending-style:opacity-0 motion-reduce:transition-none">
-          <Icon icon={Check} size="sm" contrast="flat" />
-        </RadioPrimitive.Indicator>
-      </RadioPrimitive.Root>
-    )
-  }
+}: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       data-slot="radio-group-item"

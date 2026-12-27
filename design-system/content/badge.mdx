@@ -1,0 +1,66 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+```
+
+```tsx
+<Badge variant="up">Up</Badge>
+```
+
+## Monitor states
+
+Set `variant` to the state, and take the label from `STATE_LABEL`.
+
+<Example file="monitor-states" />
+
+## Variants
+
+Use `success`, `warning`, `danger` and `info` for an outcome. Use `secondary` and `outline` for counts, plans and tags.
+
+<Example file="variants" />
+
+## Icons
+
+Pass `icon` to replace the one a variant draws, or `null` for none.
+
+<Example file="icons" />
+
+## Loading
+
+Set `loading` while the state is about to change. Keep the old label until the new state is saved.
+
+<Example file="about-to-change" />
+
+## Link
+
+Pass a link to `render` when the badge counts something people can open.
+
+<Example file="link" />
+
+## Best practices
+
+- Keep the monitor states, such as `up` and `down`, for monitors.
+- Take the label of a monitor state from `STATE_LABEL`, so each state has one name everywhere.
+- Keep the text to a word or two, and put one badge in a table cell.
+- Use an [Alert](/alert) for a message with a next step.
+- Use a [Segmented control](/toggle-group) for options people pick from.
+- Use a [Kbd](/kbd) for a shortcut key.
+
+## Accessibility
+
+- Say the state in the text. Screen readers get neither the icon nor the color.
+- Announce a change that people wait for with a toast or a `role="status"` element.
+- Say in text nearby what a loading badge waits for. The spinner is hidden from screen readers.
+
+## API reference
+
+Other props pass through to the `span` it renders.
+
+<Props />

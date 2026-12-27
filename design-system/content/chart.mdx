@@ -1,0 +1,98 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  ChartBar,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import { BarChart, XAxis } from "recharts";
+```
+
+```tsx
+const config = { failed: { label: "Failed", color: "var(--chart-1)" } };
+const rows = [
+  { region: "Frankfurt", failed: 11 },
+  { region: "Ashburn", failed: 4 },
+];
+
+<ChartContainer config={config} height="sm">
+  <BarChart data={rows} aria-label="Failed checks by region">
+    <XAxis dataKey="region" />
+    <ChartTooltip content={<ChartTooltipContent />} />
+    <ChartBar dataKey="failed" fill="var(--color-failed)" />
+  </BarChart>
+</ChartContainer>
+```
+
+## Composition
+
+```text
+ChartContainer
+└── BarChart (from Recharts)
+    ├── ChartBar
+    ├── ChartTooltip
+    │   └── ChartTooltipContent
+    └── ChartLegend
+        └── ChartLegendContent
+```
+
+## Missing measurements
+
+Use `null` where a value is missing, so the line breaks there.
+
+<Example file="response-time" wide />
+
+## Bars
+
+Use `ChartBar` in place of the Recharts `Bar`. It limits the width of a bar, and fades the others while you point at one.
+
+<Example file="failed-checks" wide />
+
+## Units in the tooltip
+
+Pass a `formatter` to `ChartTooltipContent` to add a unit. It replaces the whole row, so draw the color swatch too.
+
+<Example file="request-phases" wide />
+
+## Long names
+
+Set `layout="vertical"` on the chart and a `width` on the name axis. Long names wrap inside that width.
+
+<Example file="long-names" wide />
+
+## Best practices
+
+- Set `height`, so the layout stays still when data arrives.
+- Use `null` for a missing measurement. A zero reads as an instant response.
+- Use the chart colors in order. Keep status colors for a series that is a state, such as failed checks.
+- Show a legend for two or more series.
+- Split measures with different scales into two charts. Never use two y-axes.
+- Use an [Empty](/empty) as tall as the chart when there is no data.
+- Use a [Stacked bar](/stacked-bar) for the parts of one whole, an [Uptime track](/uptime-track) for daily uptime, a [Usage meter](/usage-meter) for a limit, and [KPI cards](/kpi-cards) for single numbers.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves to the chart and shows the tooltip of the first point. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves the tooltip to the previous or next point. |
+| <Kbd>Enter</Kbd> | Hides the tooltip, or shows it again. |
+
+- Pass `aria-label` to the Recharts chart, such as `LineChart`.
+- Put the numbers that matter in text or a table, because the tooltip is not announced.
+- Include a tooltip in every chart. Nothing else shows which point the keys reached.
+- Give one line a `strokeDasharray` when people must tell lines apart without color.
+
+## API reference
+
+Other props of `ChartBar`, `ChartTooltip` and `ChartLegend` pass through to [Recharts](https://recharts.github.io/en-US/api/).
+
+<Props />

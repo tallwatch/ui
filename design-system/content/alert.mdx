@@ -1,0 +1,64 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert";
+```
+
+```tsx
+<Alert variant="warning" role="status">
+  <AlertTitle>The certificate expires in 6 days</AlertTitle>
+  <AlertDescription>Renew it before visitors see a warning.</AlertDescription>
+</Alert>
+```
+
+## Composition
+
+```text
+Alert
+├── AlertTitle
+├── AlertDescription
+└── AlertAction
+```
+
+## Dismissible
+
+Store the answer, so the alert does not come back. Move focus to a control that is still there, here with `autoFocus`.
+
+<Example file="offer" wide />
+
+## Loading
+
+Put a [Spinner](/spinner) first in the default variant, which draws no icon.
+
+<Example file="while-it-runs" wide />
+
+## Best practices
+
+- Lead with a short title, then say in one line what to do next.
+- Put the alert above what it is about, and remove it when the problem is gone.
+- Put a ghost Dismiss button first, then one outline button for the fix.
+- Pass an icon to the default variant only. The others draw their own.
+- Use a [Toast](/sonner) to confirm an action someone took.
+- Use a [Field](/field) for an error in one field, and a [Badge](/badge) for the state of one thing.
+- Use [Empty](/empty) when there is nothing to show.
+
+## Accessibility
+
+- Set `role="status"` on an alert that does not answer what someone did. The default role interrupts the screen reader.
+- Say the problem in the title. Screen readers get neither the icon nor the color.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

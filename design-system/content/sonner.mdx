@@ -1,0 +1,60 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Toaster } from "@/components/ui/sonner";
+import { toast } from "sonner";
+```
+
+```tsx
+// Once, at the root of the app.
+<Toaster />
+
+// In any event handler.
+<Button onClick={() => toast.success("Channel saved")}>Save channel</Button>
+```
+
+## Action
+
+Pass an `action` for a button such as Undo. Set `duration` to 10 seconds, so people have time to reach it.
+
+<Example file="undo" />
+
+## Repeated toasts
+
+Pass an `id`, so a second press updates the toast on screen instead of adding one. Use `cancel` for a quiet button beside the action.
+
+<Example file="plan-limit" />
+
+## Best practices
+
+- Title a toast with what happened, and put the reason for a failure in `description`.
+- Report a result once. Skip the toast when the page or a dialog already shows it.
+- Leave `position` out of a single toast. One that names the place of the `Toaster` overlaps the others.
+- Use an [Alert](/alert) for a problem that is still true.
+- Use a [Field](/field) for an error in one input.
+- Use an [Alert dialog](/alert-dialog) to ask before something happens.
+- Use an [Action button](/action-button) when the button itself can show the wait.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Alt + T</Kbd> | Moves focus to the toasts and stops their timers. |
+| <Kbd>Tab</Kbd> | Moves to a toast, then to its buttons. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Presses the focused button. |
+| <Kbd>Esc</Kbd> | Folds the stack and lets the timers run. The toasts stay. |
+
+- Offer the action of a toast somewhere else too, because the toast leaves by itself.
+- Say in the title whether it worked. Screen readers skip the icon.
+
+## API reference
+
+Other props pass through to [Sonner](https://sonner.emilkowal.ski/toaster).
+
+<Props />

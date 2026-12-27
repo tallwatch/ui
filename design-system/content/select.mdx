@@ -1,0 +1,92 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+```
+
+```tsx
+const items = [
+  { value: "fra1", label: "Frankfurt" },
+  { value: "iad1", label: "Ashburn" },
+];
+
+<Select items={items} defaultValue="fra1">
+  <SelectTrigger aria-label="Region">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    {items.map(({ value, label }) => (
+      <SelectItem key={value} value={value}>
+        {label}
+      </SelectItem>
+    ))}
+  </SelectContent>
+</Select>
+```
+
+## Composition
+
+```text
+Select
+├── SelectTrigger
+│   └── SelectValue
+└── SelectContent
+    └── SelectItem
+```
+
+## Form
+
+Set `width="full"`, and point the label at the `id` of the trigger.
+
+<Example file="in-a-field" />
+
+## Icons
+
+Put the icon inside `SelectItem`. The trigger shows only the label from `items`.
+
+<Example file="with-icons" />
+
+## Placeholder and disabled
+
+Set `placeholder` on `SelectValue` for an empty value. Use the same text to say why a disabled select has no options.
+
+<Example file="nothing-picked" />
+
+## Best practices
+
+- Pass `items`, so the trigger shows the label of the picked option and not its value.
+- Set `width="full"` in forms, and `size="sm"` in toolbars and panel headers.
+- Name the plan that unlocks an option next to that option.
+- Use a [Combobox](/combobox) when the list needs a search, or takes more than one value.
+- Use a [Segmented control](/toggle-group) for two to five short options.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the list, or picks the highlighted option. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Opens the list, then moves through the options. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last option. |
+| <Kbd>A to Z</Kbd> | Jumps to the next option that starts with the typed text. |
+| <Kbd>Esc</Kbd> | Closes the list and keeps the value. |
+
+- Point a label at the `id` of the trigger, or pass `aria-label`. The placeholder is not a name.
+- Say in the label of a disabled option why it is off. The arrow keys still reach it.
+
+## API reference
+
+Other props pass through to [Base UI Select](https://base-ui.com/react/components/select).
+
+<Props />

@@ -30,17 +30,15 @@ function PopoverContent({
   sideOffset = 4,
   variant = "default",
   size = "default",
-  container,
   ...props
 }: PopoverPrimitive.Popup.Props &
-  Pick<PopoverPrimitive.Portal.Props, "container"> &
   VariantProps<typeof popoverContentVariants> &
   Pick<
     PopoverPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
   return (
-    <PopoverPrimitive.Portal container={container}>
+    <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

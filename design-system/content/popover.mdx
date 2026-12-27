@@ -1,0 +1,94 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+```
+
+```tsx
+<Popover>
+  <PopoverTrigger render={<Button variant="outline" />}>
+    Next check
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>In 24 seconds</PopoverTitle>
+      <PopoverDescription>From six regions at once.</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+## Composition
+
+```text
+Popover
+├── PopoverTrigger
+└── PopoverContent
+    └── PopoverHeader
+        ├── PopoverTitle
+        └── PopoverDescription
+```
+
+## Form
+
+Hold `open` in state, and close the popover after the save.
+
+<Example file="a-small-form" />
+
+## Date picker
+
+Set `variant="flush"` and `size="fit"` for content that has its own padding and width.
+
+<Example file="pick-a-date" />
+
+## List
+
+Set `variant="flush"` to let a list reach the edges. The header keeps its own padding.
+
+<Example file="a-list-to-the-edges" />
+
+## Open on hover
+
+Set `openOnHover` for details people glance at. Add a short `closeDelay`, so that the pointer can reach the popover.
+
+<Example file="open-on-hover" />
+
+## Best practices
+
+- Hold `open` in state to close the popover after a save or a pick.
+- Keep the content short. The popover has no maximum height.
+- Keep a button as the trigger of a popover that opens on hover, so that a tap and Enter open it too.
+- Use a [Tooltip](/tooltip) for the name of an icon button.
+- Use a [Dropdown menu](/dropdown-menu) for a list of actions.
+- Use a [Dialog](/dialog) for a task with several steps.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the popover from its trigger. |
+| <Kbd>Tab</Kbd> | Moves through the controls inside. After the last one it closes the popover. |
+| <Kbd>Esc</Kbd> | Closes the popover and returns to the trigger. |
+
+- Give every popover a `PopoverTitle`, or pass `aria-label` to `PopoverContent`.
+- Pass `aria-label` to a trigger that shows only an icon.
+- Point `aria-labelledby` at both the label and the trigger when the trigger shows a value, as the date picker does.
+
+## API reference
+
+Other props pass through to [Base UI Popover](https://base-ui.com/react/components/popover).
+
+<Props />

@@ -34,7 +34,6 @@ const buttonVariants = cva(
           "size-6 rounded-sm in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-8 in-data-[slot=panel-actions]:size-7 in-data-[slot=button-group]:rounded-md",
         "icon-lg": "size-10",
-        inline: "h-auto gap-1 p-0 align-baseline text-[length:inherit]",
       },
       width: {
         auto: "",

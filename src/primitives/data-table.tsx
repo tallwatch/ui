@@ -20,10 +20,11 @@ import {
   sortFn_alphanumeric,
   sortFn_basic,
   sortFn_datetime,
+  sortFn_text,
   type Table as TableApi,
   tableFeatures,
 } from "@tanstack/react-table";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@tallwatch/ui/lib/cn";
 
 const dataTableFeatures = tableFeatures({
@@ -34,6 +35,7 @@ const dataTableFeatures = tableFeatures({
     alphanumeric: sortFn_alphanumeric,
     basic: sortFn_basic,
     datetime: sortFn_datetime,
+    text: sortFn_text,
   },
 });
 
@@ -64,8 +66,6 @@ export function DataTable<T extends RowData>({
   onRowClick,
   isRowActive,
   columns,
-  deferRows,
-  rowBefore,
   rowsAfter,
   rows,
 }: {
@@ -73,12 +73,9 @@ export function DataTable<T extends RowData>({
   onRowClick?: (row: DataTableRow<T>) => void;
   isRowActive?: (row: DataTableRow<T>) => boolean;
   columns?: Record<string, DataTableColumnProps>;
-  deferRows?: boolean;
-  rowBefore?: (row: DataTableRow<T>) => ReactNode;
   rowsAfter?: ReactNode;
   rows?: Array<DataTableRow<T>>;
 }) {
-  const span = table.getVisibleLeafColumns().length;
   const bodyRows = rows ?? table.getRowModel().rows;
   return (
     <Table>
@@ -101,33 +98,20 @@ export function DataTable<T extends RowData>({
         ))}
       </TableHeader>
       <TableBody>
-        {bodyRows.map((row) => {
-          const marker = rowBefore?.(row);
-          return (
-            <Fragment key={row.id}>
-              {marker ? (
-                <TableRow>
-                  <TableCell colSpan={span}>{marker}</TableCell>
-                </TableRow>
-              ) : null}
-              <TableRow
-                data-selected={isRowActive?.(row) || undefined}
-                interactive={Boolean(onRowClick)}
-                defer={deferRows}
-                onClick={onRowClick ? () => onRowClick(row) : undefined}
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <TableCell
-                    key={cell.id}
-                    {...columns?.[cell.column.id]}
-                  >
-                    <FlexRender cell={cell} />
-                  </TableCell>
-                ))}
-              </TableRow>
-            </Fragment>
-          );
-        })}
+        {bodyRows.map((row) => (
+          <TableRow
+            key={row.id}
+            data-selected={isRowActive?.(row) || undefined}
+            interactive={Boolean(onRowClick)}
+            onClick={onRowClick ? () => onRowClick(row) : undefined}
+          >
+            {row.getVisibleCells().map((cell) => (
+              <TableCell key={cell.id} {...columns?.[cell.column.id]}>
+                <FlexRender cell={cell} />
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
         {rowsAfter}
       </TableBody>
     </Table>

@@ -111,7 +111,7 @@ export function UsageMeter({
         aria-label={label}
         aria-valuemin={0}
         aria-valuemax={max}
-        aria-valuenow={value}
+        aria-valuenow={Math.min(value, max)}
         aria-valuetext={usageValueText(value, max, unit, m.state)}
         className="flex h-5 gap-0.5 rounded-sm bg-accent p-0.75 inset-shadow-xs"
       >
@@ -148,7 +148,14 @@ export function InlineMeter({
   value: number | null;
   detail?: string;
 }) {
-  if (value === null) return <span className="text-muted-foreground">—</span>;
+  if (value === null) {
+    return (
+      <span className="text-muted-foreground">
+        <span aria-hidden="true">—</span>
+        <span className="sr-only">No data</span>
+      </span>
+    );
+  }
   const pct = Math.min(100, Math.max(0, Math.round(value)));
   const m = usageMeter(Math.floor(pct / 10), 10);
   return (
@@ -214,7 +221,7 @@ export function RingMeter({
   return (
     <span
       {...a11y}
-      className="size-10 shrink-0"
+      className="inline-block size-10 shrink-0"
     >
       <svg
         viewBox="0 0 100 100"

@@ -1,0 +1,92 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { LogCell, LogRow, LogView } from "@/components/ui/log-view";
+import { LogTime } from "@/components/ui/log-view-parts";
+```
+
+```tsx
+<LogView label="Server logs">
+  <LogRow level="error">
+    <LogTime iso="2026-12-09T14:02:31.418Z" />
+    <LogCell width={12}>shop-web</LogCell>
+    <LogCell>connect ECONNREFUSED 10.0.8.14:8443</LogCell>
+  </LogRow>
+</LogView>
+```
+
+## Composition
+
+```text
+LogView
+├── LogMarker
+├── LogRow
+│   ├── LogTime
+│   └── LogCell
+└── LogLoadMore
+```
+
+## Server logs
+
+Pass `onOpen` to show the whole line beside the list.
+
+<Example file="server-logs" wide />
+
+## Columns
+
+Set the same `width` on a cell in every row, and leave it off the last cell. Align numbers with `align="end"`.
+
+<Example file="columns" wide />
+
+## Live lines
+
+Count the lines you hold back in `waiting`, and add them in `onShowWaiting`. Add new lines at once only while `onTopChange` reports `true`.
+
+<Example file="live" wide />
+
+## Older lines
+
+Put `LogLoadMore` after the last row. It asks for the next page before the reader reaches the end.
+
+<Example file="older-lines" wide />
+
+## Loading and errors
+
+Pass `state` to replace the rows: a `LogSkeleton` while they load, or an [Empty](/empty) when a load fails or nothing matches.
+
+<Example file="loading-and-failed" wide />
+
+## Best practices
+
+- Keep every line whole. A long line scrolls sideways.
+- Render each `LogTime` in the browser only. A server in another time zone prints another time.
+- Mark the place where live lines start with a `LogMarker`.
+- Use a [Data table](/data-table) for a collection, such as monitors.
+- Use a [Timeline](/timeline) for the few events of one incident.
+- Use a [Code block](/code-block) for one payload or command.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Down</Kbd> <Kbd>J</Kbd> | Moves to the next row. |
+| <Kbd>Up</Kbd> <Kbd>K</Kbd> | Moves to the previous row. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last loaded row. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the row. |
+
+- Pass `onOpen` to make these keys work. Every row is then a Tab stop, so put the filters before the list.
+- Write the level or the result in a cell. The stripe is only a color.
+- Show the full time where a line opens. The tooltip on `LogTime` needs a pointer.
+- Announce new, held and loading lines in a `role="status"` text beside the list.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

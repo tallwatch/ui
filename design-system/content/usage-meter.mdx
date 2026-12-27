@@ -1,0 +1,59 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { UsageMeter } from "@/components/ui/usage-meter";
+```
+
+```tsx
+<UsageMeter label="Free plan" value={6} max={10} unit="monitors" />
+```
+
+## Upgrade link
+
+Pass a link as `action`. It shows once the limit is reached.
+
+<Example file="plan-limit" />
+
+## States
+
+The meter turns amber from 80% of the limit, and red once the limit is reached.
+
+<Example file="every-limit" />
+
+## Table cells
+
+Use `InlineMeter` for a percentage in a table. Name the row in each `label`, and put the amounts in `detail`.
+
+<Example file="in-a-table" wide />
+
+## Ring
+
+Write the figure beside `RingMeter`, which draws no text. Set `of` when the percentage is not a share of a limit, and the ring keeps one color.
+
+<Example file="ring" />
+
+## Best practices
+
+- Hide the meter on an unlimited plan.
+- Pass `action` to offer an upgrade once the limit is reached.
+- Use a [Stacked bar](/stacked-bar) for the parts of one total.
+- Use a [Chart](/chart) for a measure over time.
+- Use [KPI cards](/kpi-cards) for a number with no limit.
+
+## Accessibility
+
+- Say in text that the limit is reached where it blocks people, such as in a form. The meter does not announce a change.
+- Keep `detail` to what people can do without, because touch and keyboard users never see it.
+- Write No data beside a `RingMeter` with a `null` value, which screen readers skip.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

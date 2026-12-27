@@ -1,0 +1,95 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+```
+
+```tsx
+<Dialog>
+  <DialogTrigger render={<Button variant="outline" />}>Rename</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Rename monitor</DialogTitle>
+      <DialogDescription>Alerts use the new name.</DialogDescription>
+    </DialogHeader>
+    <DialogFooter showCloseButton />
+  </DialogContent>
+</Dialog>
+```
+
+## Composition
+
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    └── DialogFooter
+```
+
+## Form
+
+Put the footer inside the form, so Enter submits it.
+
+<Example file="a-short-form" />
+
+## Pending request
+
+Refuse the change in `onOpenChange` while the request runs. Show a failure at the field it is about.
+
+<Example file="while-it-saves" />
+
+## Scrollable content
+
+Set `variant="flush"` to keep the header and footer in place, and give the middle `min-h-0 flex-1 overflow-y-auto`.
+
+<Example file="long-content" />
+
+## No close button
+
+Set `showCloseButton={false}` and `disablePointerDismissal` when the content has to be read. Esc still closes the dialog.
+
+<Example file="one-way-out" />
+
+## Best practices
+
+- Keep a dialog to one task.
+- Put Cancel first and the main action last in the footer.
+- Ignore clicks outside once someone has typed.
+- Use an [Alert dialog](/alert-dialog) to confirm a destructive action.
+- Use a [Sheet](/sheet) for a form with several sections, or for detail beside a list.
+- Use a [Popover](/popover) for a small choice next to its button.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the dialog from its trigger. |
+| <Kbd>Tab</Kbd> | Moves through the controls without leaving the dialog. |
+| <Kbd>Esc</Kbd> | Closes the dialog, unless `onOpenChange` refuses. |
+
+- Give every dialog a `DialogTitle`, or pass `aria-label` to `DialogContent`.
+- Pass `initialFocus` to start on a control other than the first. `autoFocus` breaks the return of focus to the trigger.
+- Add `tabIndex={0}` and a name to a scrolling part with no controls, or the keyboard cannot scroll it.
+
+## API reference
+
+Other props pass through to [Base UI Dialog](https://base-ui.com/react/components/dialog).
+
+<Props />

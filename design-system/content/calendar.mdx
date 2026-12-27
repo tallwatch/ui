@@ -1,0 +1,65 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar";
+import { useState } from "react";
+```
+
+```tsx
+const [day, setDay] = useState<Date>();
+
+<Calendar mode="single" selected={day} onSelect={setDay} />
+```
+
+## Date field
+
+Put it in a [Popover](/popover), and close the popover when someone picks a day.
+
+<Example file="in-a-date-field" />
+
+## Start and end
+
+Use one field for each date. Disable the days before the start in the second field.
+
+<Example file="start-and-end" />
+
+## Limits
+
+Pass the days nobody can pick to `disabled`. Set `startMonth` and `endMonth` to hide the months outside the limits.
+
+<Example file="within-limits" />
+
+## Best practices
+
+- Open it from a date field in a form.
+- Set `variant="framed"` when it sits on the page.
+- Pass the picked day to `defaultMonth`, or it opens on the current month.
+- Set `required` when the form needs a date, or a second click on the picked day clears it.
+- Use a [Select](/select) for a preset range, such as the last 7 days.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves between the month buttons and the days. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves by a day, and skips disabled days. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Moves by a week. |
+| <Kbd>Page Up</Kbd> <Kbd>Page Down</Kbd> | Moves by a month, or by a year with Shift. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last day of the week. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Picks the day. |
+
+- Set `autoFocus` in a popover, so the keyboard starts on a day.
+- Pass `aria-label` to `PopoverContent`, or to a `section` around a calendar on the page.
+- Point `aria-describedby` on the trigger at the picked date. The field label replaces the text of the trigger for screen readers.
+
+## API reference
+
+Other props pass through to [React DayPicker](https://daypicker.dev).
+
+<Props />

@@ -1,0 +1,76 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
+```
+
+```tsx
+<InputOTP maxLength={4} aria-label="Code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+    <InputOTPSlot index={3} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+## Composition
+
+```text
+InputOTP
+├── InputOTPGroup
+│   ├── InputOTPSlot
+│   ├── InputOTPSlot
+│   └── InputOTPSlot
+└── InputOTPGroup
+    ├── InputOTPSlot
+    ├── InputOTPSlot
+    └── InputOTPSlot
+```
+
+## Verification
+
+Send the code in `onComplete`, and set `readOnly` while the request runs, so the field keeps the focus. Enter 123456 to sign in, or other digits to see a refusal.
+
+<Example file="in-a-form" />
+
+## Letters and digits
+
+Pass a `pattern` that accepts letters. Set `inputMode="text"` with it, or a phone shows the number pad.
+
+<Example file="letters-and-digits" />
+
+## Best practices
+
+- Split six digits into two groups of three, as authenticator apps show them.
+- Say in the description where people find the code.
+- Empty the boxes after a refused code, and say why under them.
+- Use an [Input](/input) for an API key, a password or a backup code.
+- Use a [Copy button](/copy-button) to show a code people copy.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>0 to 9</Kbd> | Fills the box and moves to the next one. |
+| <Kbd>Backspace</Kbd> | Clears the last digit, or the selected one. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Selects the previous or next filled box, so people can type over it. |
+
+- Point a label at the `id` of the `InputOTP`, or pass `aria-label`.
+
+## API reference
+
+Other props pass through to [input-otp](https://input-otp.rodz.dev/docs).
+
+<Props />

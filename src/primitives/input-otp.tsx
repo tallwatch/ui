@@ -1,29 +1,33 @@
 "use client"
 
 import * as React from "react"
+import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { OTPInput, OTPInputContext, REGEXP_ONLY_DIGITS } from "input-otp"
 import { cn } from "@tallwatch/ui/lib/cn"
 
 function InputOTP({
   className,
-  containerClassName,
   ...props
-}: React.ComponentProps<typeof OTPInput> & {
-  containerClassName?: string
-}) {
+}: React.ComponentProps<typeof OTPInput>) {
   return (
-    <OTPInput
-      data-slot="input-otp"
-      containerClassName={cn(
-        "group/input-otp flex w-full items-center gap-5 has-disabled:opacity-50",
-        containerClassName
+    <FieldPrimitive.Control
+      id={props.id}
+      aria-describedby={props["aria-describedby"]}
+      // Only the links: input-otp calls onChange with the code, and Base UI's handler wants an event.
+      render={(field) => (
+        <OTPInput
+          data-slot="input-otp"
+          containerClassName="group/input-otp flex w-full items-center gap-5 has-disabled:opacity-50"
+          spellCheck={false}
+          pattern={REGEXP_ONLY_DIGITS}
+          // Apps show and copy codes as "123 456"; the pattern alone would refuse that paste.
+          pasteTransformer={(text) => text.replace(/[\s-]/g, "")}
+          className={cn("disabled:cursor-not-allowed", className)}
+          {...props}
+          id={field.id}
+          aria-describedby={field["aria-describedby"]}
+        />
       )}
-      spellCheck={false}
-      pattern={REGEXP_ONLY_DIGITS}
-      // Apps show and copy codes as "123 456"; the pattern alone would refuse that paste.
-      pasteTransformer={(text) => text.replace(/[\s-]/g, "")}
-      className={cn("disabled:cursor-not-allowed", className)}
-      {...props}
     />
   )
 }

@@ -1,0 +1,66 @@
+## Usage
+
+A token's name is its class name. `--card` is `bg-card`, and `--muted-foreground` is `text-muted-foreground`. Each token has a light and a dark value, so do not add `dark:` classes.
+
+```tsx
+<div className="rounded-lg border border-border bg-card p-4">
+  <p className="text-sm">Checkout API</p>
+  <p className="text-xs text-muted-foreground">Last check 12s ago</p>
+</div>
+```
+
+## Surfaces
+
+Use `background` for the page, `card` for what holds content, and `muted` for what sinks into a card.
+
+<Swatches group="surfaces" />
+
+## Text
+
+Use `foreground` for content, and `muted-foreground` for labels and captions.
+
+<Swatches group="text" />
+
+## Actions
+
+Use `primary` for the main action and for what is selected.
+
+<Swatches group="actions" />
+
+## Borders and focus
+
+The components draw their own focus and error borders. On a custom control, add `focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50`.
+
+<Swatches group="borders" />
+
+## Sidebar
+
+Navigation has its own tokens, so a tint there leaves the components unchanged.
+
+<Swatches group="sidebar" />
+
+## Status
+
+Each state has a solid color for marks and another for text. A tinted box is `bg-status-up/12` with a `border-status-up/20` edge.
+
+<Swatches group="status" />
+
+## Charts
+
+Take the chart colors in order. Put a sixth series in a second chart, or group it as Other.
+
+<Swatches group="charts" />
+
+## Contrast
+
+The site build measures these ratios from the theme. The WCAG AA minimum is 4.5 for text and 3 for shapes. A row with several pairs shows the lowest.
+
+<Contrast />
+
+## Best practices
+
+- Use tokens instead of hex values.
+- Add an opacity to a token when you need a tint.
+- Keep the status colors for states, and use the chart colors for categories.
+- Pair a status color with a label or a shape.
+- Check a new pair of text and background against the contrast table.

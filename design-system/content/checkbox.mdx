@@ -1,0 +1,69 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+```
+
+```tsx
+<div className="flex items-center gap-2">
+  <Checkbox id="redirects" />
+  <Label htmlFor="redirects">Follow redirects</Label>
+</div>
+```
+
+## Form
+
+Give the checkbox an `id`, and point the label at it.
+
+<Example file="in-a-form" />
+
+## Cards
+
+Wrap the whole `Field` in a `FieldLabel` to make a card that ticks wherever people click.
+
+<Example file="cards" />
+
+## Select all
+
+Set `indeterminate` when only some rows are picked. Work out `checked` and `indeterminate` from the picked rows.
+
+<Example file="select-all" />
+
+## Invalid
+
+Set `data-invalid` on `Field` and `aria-invalid` on the checkbox. Clear both when someone ticks it.
+
+<Example file="required" />
+
+## Best practices
+
+- Give every checkbox a label people can click.
+- Say in the description why a disabled checkbox is off. The description does not fade.
+- Use cards for two to four options that each need an explanation.
+- Use a [Switch](/switch) for a setting that applies at once.
+- Use a [Radio group](/radio-group) for one choice from a list.
+- Use a [Combobox](/combobox) for many options that need a search.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Space</Kbd> | Ticks or clears the checkbox. |
+| <Kbd>Enter</Kbd> | Submits the form. |
+
+- Pass an `aria-label` that names the row, such as Select Storefront, to a checkbox in a table.
+- Put related checkboxes in a `FieldSet` with a `FieldLegend`, so the question is announced.
+- Put a reason that matters in text on the page. Tab skips a disabled checkbox and its description.
+
+## API reference
+
+Other props pass through to [Base UI Checkbox](https://base-ui.com/react/components/checkbox).
+
+<Props />

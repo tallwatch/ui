@@ -1,0 +1,81 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+```
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/monitors">Monitors</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Storefront</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Composition
+
+```text
+Breadcrumb
+└── BreadcrumbList
+    ├── BreadcrumbItem
+    │   └── BreadcrumbLink
+    ├── BreadcrumbSeparator
+    └── BreadcrumbItem
+        └── BreadcrumbPage
+```
+
+## Dropdown
+
+Put a [Dropdown menu](/dropdown-menu) after `BreadcrumbPage` to switch to a sibling.
+
+<Example file="switcher" />
+
+## Long names
+
+The page name shortens by itself. Cap a long link with a `truncate` span inside it.
+
+<Example file="long-names" />
+
+## Loading
+
+Show the known levels at once. Put a `Skeleton` and hidden text in `BreadcrumbPage` until the name arrives.
+
+<Example file="loading" />
+
+## Best practices
+
+- End the trail with the current page.
+- Pass your router's `Link` to `render`, so a move up the trail does not reload the page.
+- Leave it out on top-level pages, where the navigation shows where people are.
+- Use [Tabs](/tabs) for views of the same object.
+- Use [Cursor pagination](/cursor-pagination) to page through a list.
+
+## Accessibility
+
+- Show the full name in the heading of the page, because the trail can cut it short.
+- Name an icon button in the trail with `aria-label`.
+
+## API reference
+
+Other props pass through to the element it renders.
+
+<Props />

@@ -1,0 +1,95 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+```
+
+```tsx
+<Command label="Search pages">
+  <CommandInput placeholder="Search pages" />
+  <CommandList>
+    <CommandEmpty>No pages match.</CommandEmpty>
+    <CommandGroup heading="Pages">
+      <CommandItem onSelect={() => location.assign("/monitors")}>
+        Monitors
+      </CommandItem>
+      <CommandItem onSelect={() => location.assign("/incidents")}>
+        Incidents
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+## Composition
+
+```text
+CommandDialog
+└── Command
+    ├── CommandInput
+    ├── CommandList
+    │   ├── CommandEmpty
+    │   └── CommandGroup
+    │       └── CommandItem
+    │           └── CommandShortcut
+    └── CommandFooter
+```
+
+## Palette
+
+Put `Command` in a `CommandDialog`, and open it from a button and a shortcut.
+
+<Example file="palette" />
+
+## Popover
+
+Put `Command` in a [Popover](/popover) with `variant="flush"`, because the list has its own padding. Set `data-checked` on the current choice.
+
+<Example file="picker" />
+
+## Server search
+
+Set `shouldFilter={false}`, or the list filters your results a second time. Use `CommandEmpty` for the loading message too.
+
+<Example file="server-search" />
+
+## Best practices
+
+- Put every name people may type in `keywords`, the visible one included. An item with keywords is no longer found by its value.
+- Close the dialog or popover in `onSelect`.
+- Listen for the key of a `CommandShortcut` yourself. It only shows the key.
+- Pass `onClose` to `CommandInput` in a palette, because phones have no Esc key.
+- Use a [Combobox](/combobox) to pick a value in a form.
+- Use a [Dropdown menu](/dropdown-menu) for a short list of actions.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Moves the highlight. The cursor stays in the search field. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last item. |
+| <Kbd>Enter</Kbd> | Runs the highlighted item. |
+| <Kbd>Esc</Kbd> | Closes the dialog or popover around the list. |
+
+- Pass `label` to `Command` to name the search field. The placeholder does not name it.
+- Pass `title` to `CommandDialog`, or `aria-label` to the `PopoverContent` around a picker.
+- Say in a `role="status"` line how many results a server search found. The empty message is not announced.
+
+## API reference
+
+Other props pass through to [cmdk](https://github.com/dip/cmdk).
+
+<Props />

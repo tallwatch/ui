@@ -1,0 +1,77 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { CodeView } from "@/components/ui/code-block";
+```
+
+```tsx
+<CodeView code="pnpm add sonner" language="bash" />
+```
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+└── CodeBlockContent
+    └── CodeBlockLine
+```
+
+## Payload
+
+Set `maxHeight="sm"`, so a long payload scrolls inside the block.
+
+<Example file="payload" wide />
+
+## Long lines
+
+Set `wrap` for a value people read whole, such as a URL. Let a command scroll, so one line does not look like two.
+
+<Example file="long-lines" />
+
+## Custom header
+
+Build the block from its parts when the header needs an icon or a second button.
+
+<Example file="own-header" wide />
+
+## Inline code
+
+Use `InlineCode` for a name or a value inside a sentence.
+
+<Example file="in-a-sentence" />
+
+## Best practices
+
+- Set a `title` on code with several lines, and leave it out for a single line.
+- Set `language` for anything other than JSON, which is the default.
+- Indent JSON before you pass it. The block shows the string as it is.
+- Set `maxHeight="sm"` when several blocks share a page.
+- Show an error word for word, so people can search for it.
+- Say in the title that a body is empty, and set `copyable={false}`.
+- Use a [Log view](/log-view) for log lines, a [Textarea](/textarea) for code people edit, and a [Copy button](/copy-button) for one short value.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves to the code and to the copy button. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Scrolls the code. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Scrolls to the start or the end. |
+
+- Say in the text before an untitled line what it is. Screen readers call every block Code.
+- Name a copy button in a header of your own with `aria-label`.
+
+## API reference
+
+Other props pass through to the element it renders, except on `CodeView` and `CodeBlockLine`.
+
+<Props />

@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@tallwatch/ui/primitive
 import { UptimeTrackDay, UptimeTrackStart } from "@tallwatch/ui/primitives/uptime-track-day";
 import { UptimeTrackReadout } from "@tallwatch/ui/primitives/uptime-track-readout";
 import { cn } from "@tallwatch/ui/lib/cn";
-import { type CSSProperties, type MouseEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useRef, useState } from "react";
 
 export type { UptimeDay } from "@tallwatch/ui/lib/uptime-days";
 
@@ -77,6 +77,8 @@ export function UptimeTrack({
     if (links.length > 1) setMenu(i);
     else if (links[0]) go(links[0].href);
   };
+  // React also sends the tray the events of the incident popover, which is drawn elsewhere on the page.
+  const inTray = (e: SyntheticEvent) => e.currentTarget.contains(e.target as Node);
   const indexAt = (e: MouseEvent) => {
     const r = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - r.left - size.pad) / (r.width - size.pad * 2);
@@ -98,17 +100,21 @@ export function UptimeTrack({
         "@container relative flex w-full touch-pan-y rounded-sm bg-accent inset-shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         variant === "full" ? "h-7 p-0.75" : "h-4 p-0.5",
       )}
-      onPointerMove={(e) => (e.pointerType === "mouse" || e.buttons ? setActive(indexAt(e)) : undefined)}
+      onPointerMove={(e) => (inTray(e) && (e.pointerType === "mouse" || e.buttons) ? setActive(indexAt(e)) : undefined)}
       onPointerDown={(e) => {
+        if (!inTray(e)) return;
         const i = indexAt(e);
         armed.current = e.pointerType === "mouse" || act === i;
         setActive(i);
+        // Before a tap ends, or the finger leaving clears the day it just picked.
+        e.currentTarget.focus({ preventScroll: true });
       }}
-      onClick={(e) => (armed.current && n > 0 ? open(indexAt(e)) : undefined)}
+      onClick={(e) => (inTray(e) && armed.current && n > 0 ? open(indexAt(e)) : undefined)}
       onPointerLeave={() => (document.activeElement === trayRef.current ? undefined : setActive(null))}
       onFocus={() => setActive((a) => a ?? n - 1)}
       onBlur={() => (menu === null ? setActive(null) : undefined)}
       onKeyDown={(e) => {
+        if (!inTray(e)) return;
         if ((e.key === "Enter" || e.key === " ") && act !== null) {
           e.preventDefault();
           open(act);

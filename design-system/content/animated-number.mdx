@@ -1,0 +1,45 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { AnimatedNumber } from "@/components/ui/animated-number";
+```
+
+```tsx
+<AnimatedNumber value={310} suffix=" ms" />
+```
+
+## Inline text
+
+Put it inside a sentence. It takes the size, weight and color of the text around it.
+
+<Example file="live-count" />
+
+## Formats
+
+Pass `Intl.NumberFormat` options in `format`. Put the space before a unit in `suffix`.
+
+<Example file="formats" />
+
+## Best practices
+
+- Animate one figure at a time. A screen full of rolling numbers is hard to read.
+- Use plain text for numbers in tables, logs and timestamps.
+- Round the value the way the rest of the product does before you pass it in.
+- Use [KPI cards](/kpi-cards) for a headline figure with its change.
+- Use a [Usage meter](/usage-meter) for a share of a limit.
+
+## Accessibility
+
+- Repeat the number as plain text in a `role="status"` element when people wait for it. A change is not announced.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

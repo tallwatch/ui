@@ -1,0 +1,81 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useState } from "react";
+import { SegmentedControl } from "@/components/ui/toggle-group";
+```
+
+```tsx
+const [range, setRange] = useState("7d");
+
+<SegmentedControl
+  aria-label="Time range"
+  value={range}
+  onValueChange={setRange}
+  options={[
+    { value: "24h", label: "24h" },
+    { value: "7d", label: "7d" },
+  ]}
+/>
+```
+
+## Time range
+
+Put it in the header of the panel it changes.
+
+<Example file="time-range" />
+
+## Form field
+
+Point `aria-labelledby` at the visible label. Send the value from your state, because the control adds no field to the form.
+
+<Example file="in-a-form" />
+
+## Counts
+
+Set `count` on an option to show a number after its label. Set `fit` when the labels differ a lot in length.
+
+<Example file="with-counts" />
+
+## Icons only
+
+Name each icon in a `sr-only` span inside its `label`.
+
+<Example file="with-icons" />
+
+## Disabled option
+
+Set `disabledReason` to turn an option off and show why in a tooltip. Say why in text too, because touch screens do not show the tooltip.
+
+<Example file="an-option-is-off" />
+
+## Best practices
+
+- Keep each label to one or two words. Every segment is as wide as the longest one.
+- Set `size="sm"` in toolbars and page headers.
+- Use a [Select](/select) for more than five options, or in a panel header.
+- Use [Tabs](/tabs) to switch between the views of a page.
+- Use a [Radio group](/radio-group) when each option needs a line of detail.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves to the picked option, then out of the control. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves between the options without picking one. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last option. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Picks the focused option. |
+
+- Name the control with `aria-label`, or with `aria-labelledby` when a label is on screen.
+
+## API reference
+
+Other props pass through to [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group).
+
+<Props />

@@ -1,0 +1,55 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator";
+```
+
+```tsx
+<div className="flex flex-col gap-4">
+  <p>Alerts</p>
+  <Separator />
+  <p>Weekly report</p>
+</div>
+```
+
+## Groups
+
+Put the line in a column with a `gap`, so both sides get the same space.
+
+<Example file="between-groups" />
+
+## Vertical
+
+Set `orientation="vertical"` in a flex or grid row. The line has no height in a plain block.
+
+<Example file="facts-on-a-line" />
+
+## Edge to edge
+
+Place the line between padded blocks, outside their padding.
+
+<Example file="edge-to-edge" />
+
+## Best practices
+
+- Separate groups with space first, and add a line only when space alone is not clear.
+- Skip the line next to an edge that already has a border.
+- Use a [Panel](/panel) for a section with a title.
+- Use a [Settings row](/settings-row) for rows of settings, which draw their own lines.
+
+## Accessibility
+
+- Set `aria-hidden` on a line that marks no change of subject, or screen readers may announce it.
+- Give a group a heading when it needs a name. A line does not name what follows it.
+
+## API reference
+
+Other props pass through to [Base UI Separator](https://base-ui.com/react/components/separator).
+
+<Props />

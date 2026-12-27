@@ -1,0 +1,45 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { ChartSkeleton } from "@/components/ui/chart-skeleton";
+```
+
+```tsx
+<ChartSkeleton />
+```
+
+## Panel
+
+Set `height="lg"` on the chart, so the panel keeps its height when the data arrives.
+
+<Example file="in-a-panel" wide />
+
+## Stacked columns
+
+The `bar` variant holds the place of the columns, a row of times and a legend.
+
+<Example file="check-timeline" wide />
+
+## Best practices
+
+- Set `height="lg"` on the chart that replaces the area skeleton, so nothing moves.
+- Keep the real title in place while the data loads.
+- Leave out a loading label beside it. Screen readers already get the name Loading chart.
+- Use a [Skeleton](/skeleton) for any other content that loads.
+- Use an [Empty](/empty) of the same height when there is no data, or loading failed.
+
+## Accessibility
+
+- When people wait for the chart, announce that it loaded in a `role="status"` element that stays on the page.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

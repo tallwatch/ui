@@ -1,0 +1,89 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { UptimeTrack } from "@/components/ui/uptime-track";
+```
+
+```tsx
+const up = {
+  uptimePct: 100,
+  downSec: 0,
+  degradedSec: 0,
+  maintenanceSec: 0,
+};
+const days = [
+  { ...up, date: "2026-12-07" },
+  { ...up, date: "2026-12-08", uptimePct: 99.23, downSec: 660 },
+  { ...up, date: "2026-12-09", partial: true },
+];
+
+<UptimeTrack label="Storefront" days={days} />
+```
+
+## Status page
+
+Pass one entry per day, with today last.
+
+<Example file="status-page" wide />
+
+## Degraded time
+
+Amber marks slow or partly failing time. Pass `title` to show more than the name, such as a [Badge](/badge).
+
+<Example file="for-the-team" wide />
+
+## Incidents
+
+Put an incident in `incidents` on every day it touched. Pass the `push` of your router to `onNavigate`.
+
+<Example file="open-incidents" wide />
+
+## Table rows
+
+Set `variant="compact"` in a table. Give the column a fixed width, so the days of every row line up.
+
+<Example file="in-a-list" wide />
+
+## Days without data
+
+Send the days before the first check with `uptimePct: null`, or a new monitor gets a shorter track than its neighbors.
+
+<Example file="new-monitor" wide />
+
+## Loading
+
+Show `UptimeTrackSkeleton` in the variant of the track, with the title you already know.
+
+<Example file="while-loading" wide />
+
+## Best practices
+
+- Send 90 days, for a compact track too.
+- Set `showDegraded={false}` on a public status page, and count degraded time as up in `uptimePct`.
+- Use a [Chart](/chart) for response times and other measures.
+- Use a [Timeline](/timeline) for what happened on one day.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves one day back or forward. |
+| <Kbd>PageUp</Kbd> <Kbd>PageDown</Kbd> | Moves a week back or forward. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the oldest day or to today. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the incident of the day, or a list when it has several. |
+| <Kbd>Esc</Kbd> | Leaves the day and shows the name and summary again. |
+
+- Show the uptime in a column beside a compact track, which has no `summary`.
+- Leave out a loading text of your own, because `UptimeTrackSkeleton` announces it.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

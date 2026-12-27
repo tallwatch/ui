@@ -1,0 +1,111 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/components/ui/field";
+```
+
+```tsx
+<Field>
+  <FieldLabel htmlFor="name">Name</FieldLabel>
+  <Input id="name" />
+  <FieldDescription>Shown in alerts.</FieldDescription>
+</Field>
+```
+
+## Composition
+
+```text
+Field
+├── FieldLabel
+├── Input
+├── FieldDescription
+└── FieldError
+
+Field
+├── FieldContent
+│   ├── FieldLabel
+│   └── FieldDescription
+└── Switch
+
+FieldSet
+├── FieldLegend
+├── FieldDescription
+└── FieldGroup
+    ├── Field
+    ├── FieldSeparator
+    └── Field
+
+FieldLabel
+└── Field
+    ├── FieldContent
+    │   ├── FieldTitle
+    │   └── FieldDescription
+    └── RadioGroupItem
+```
+
+## Sign-in form
+
+Put a `FieldSeparator` between two ways to do the same thing.
+
+<Example file="two-ways-to-sign-in" />
+
+## Invalid
+
+Set `data-invalid` on `Field` for the color, and `aria-invalid` on the control for screen readers. Empty the name and leave the field to see it.
+
+<Example file="checked-on-blur" />
+
+## Checkbox group
+
+Set `variant="label"` on `FieldLegend`, and `weight="normal"` on the label of each option.
+
+<Example file="options-under-one-label" />
+
+## Choice cards
+
+Wrap `FieldLabel` around the whole `Field` to make a card people can click anywhere. Use `FieldTitle` inside, because a label cannot hold another label.
+
+<Example file="choice-cards" />
+
+## Responsive
+
+Set `orientation="responsive"` inside a `FieldGroup`. Wrap a switch in a `div`, or it stretches when the field stacks.
+
+<Example file="beside-a-switch" />
+
+## Legend beside the fields
+
+Set `layout="aside"` on `FieldSet` in a wide form. Below 1024px the legend moves above the fields.
+
+<Example file="in-a-wide-form" wide />
+
+## Best practices
+
+- Say what the value is for in the description, and how to fix it in the error.
+- Show the error once people leave the field, and remove it as soon as the value is valid.
+- Put the description and the error below the control, inside its `Field`.
+- Group related fields in a `FieldSet` with a `FieldLegend`.
+- Use an [Alert](/alert) or a [Toast](/sonner) for a failed request.
+- Use a [Settings row](/settings-row) for one setting per row on a settings page.
+- Use a [Label](/label) for a control that stands alone.
+
+## Accessibility
+
+- Give the control an `id`, and pass the same one to `htmlFor`. `Field` links the description and the error, but not the label.
+- Put anything people must know in a `Field`. The description of a `FieldSet` is not linked to it.
+
+## API reference
+
+Other props pass through to [Base UI Field](https://base-ui.com/react/components/field).
+
+<Props />

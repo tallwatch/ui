@@ -111,8 +111,8 @@ function LogRow({
       )}
     >
       <div
-        role="button"
-        tabIndex={0}
+        role={onOpen ? "button" : undefined}
+        tabIndex={onOpen ? 0 : undefined}
         data-log-row
         aria-current={active || undefined}
         onClick={() => !window.getSelection()?.toString() && onOpen?.()}
@@ -122,8 +122,9 @@ function LogRow({
           onOpen?.();
         }}
         className={cn(
-          "flex h-8 cursor-pointer items-center gap-4 px-4 whitespace-nowrap transition-colors duration-120 ease-out outline-none",
+          "flex h-8 items-center gap-4 px-4 whitespace-nowrap transition-colors duration-120 ease-out outline-none",
           "hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          onOpen && "cursor-pointer",
           active && "bg-muted hover:bg-muted",
         )}
       >

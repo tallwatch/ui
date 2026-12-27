@@ -1,0 +1,83 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+```
+
+```tsx
+<Accordion>
+  <AccordionItem value="regions">
+    <AccordionTrigger>What does 2 of 6 regions mean?</AccordionTrigger>
+    <AccordionContent>Two regions could not reach the site.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+## Composition
+
+```text
+Accordion
+└── AccordionItem
+    ├── AccordionTrigger
+    └── AccordionContent
+```
+
+## Questions
+
+One row is open at a time. Set `defaultValue` to open the first.
+
+<Example file="questions" />
+
+## Multiple and disabled
+
+Set `multiple` when people compare rows side by side. Set `disabled` on an `AccordionItem` with nothing inside.
+
+<Example file="region-results" />
+
+## Form fields
+
+Set `keepMounted` on `AccordionContent`, so a closed row keeps its values and sends them. Wrap the fields in `text-foreground`, because the content is muted.
+
+<Example file="form-section" />
+
+## Plain
+
+Set `variant="plain"` on a page with no other boxes. The rows have no arrow.
+
+<Example file="plain-list" />
+
+## Best practices
+
+- Keep anything people need to finish the task out of a closed row.
+- Name in the trigger what is inside. More and Details say nothing.
+- Open the first row with `defaultValue` when it is not clear that the rows open.
+- Use [Tabs](/tabs) for views people switch between.
+- Use a [Sheet](/sheet) for the detail of one row in a list.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves to the next row, or into the content of an open one. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens or closes the row. |
+
+- Put the accordion under an `h2`, because each trigger is an `h3`.
+- Keep the trigger short. Everything in it is read as its name, a badge included.
+- Keep links and buttons out of the trigger, which is a button itself.
+
+## API reference
+
+Other props pass through to [Base UI Accordion](https://base-ui.com/react/components/accordion).
+
+<Props />

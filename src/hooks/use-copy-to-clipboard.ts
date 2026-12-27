@@ -19,6 +19,7 @@ function writeFallback(text: string): boolean {
   const previous =
     selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
 
+  const focused = document.activeElement;
   area.select();
   let ok = false;
   try {
@@ -28,6 +29,7 @@ function writeFallback(text: string): boolean {
   }
 
   document.body.removeChild(area);
+  if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
   if (selection && previous) {
     selection.removeAllRanges();
     selection.addRange(previous);

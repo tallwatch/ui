@@ -1,0 +1,79 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+```
+
+```tsx
+<Tabs defaultValue="overview">
+  <TabsList aria-label="Storefront">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="logs">Logs</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">Up for the last 12 days.</TabsContent>
+  <TabsContent value="logs">Last check: 200 OK in 184 ms.</TabsContent>
+</Tabs>
+```
+
+## Composition
+
+```text
+Tabs
+├── TabsList
+│   └── TabsTrigger
+└── TabsContent
+```
+
+## Fill height
+
+Set `fill` in a dialog to keep the tabs in place while a view scrolls. Set `keepMounted` on a view with fields, or switching tabs loses what people typed.
+
+<Example file="in-a-dialog" />
+
+## Overflow
+
+The row scrolls sideways when the tabs do not fit. Put the tabs people need most first.
+
+<Example file="many-tabs" />
+
+## Loading
+
+Show the real tabs, disabled, so the row does not move when the data arrives.
+
+<Example file="loading" />
+
+## Best practices
+
+- Name each tab with one or two nouns.
+- Keep the open tab of a page in the URL, so people can link to it.
+- Give every tab an icon, or none of them.
+- Use a [Segmented control](/toggle-group) for a filter or a form choice.
+- Use an [Accordion](/accordion) for detail people open and close on one page.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Tab</Kbd> | Moves into the row, then to the open view. |
+| <Kbd>Left</Kbd> <Kbd>Right</Kbd> | Moves between the tabs without opening them. |
+| <Kbd>Home</Kbd> <Kbd>End</Kbd> | Moves to the first or last tab. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Opens the focused tab. |
+
+- Name the row with `aria-label` on `TabsList`, after the thing whose views these are.
+
+## API reference
+
+Other props pass through to [Base UI Tabs](https://base-ui.com/react/components/tabs).
+
+<Props />

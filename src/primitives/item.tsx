@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
@@ -5,6 +7,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@tallwatch/ui/lib/cn"
 
 import { Separator } from "@tallwatch/ui/primitives/separator"
+
+const InListContext = React.createContext(false)
 
 const itemGroupVariants = cva("group/item-group flex w-full flex-col", {
   variants: {
@@ -23,16 +27,19 @@ const itemGroupVariants = cva("group/item-group flex w-full flex-col", {
 function ItemGroup({
   className,
   variant = "default",
+  role = "list",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof itemGroupVariants>) {
   return (
-    <div
-      role="list"
-      data-slot="item-group"
-      data-variant={variant}
-      className={cn(itemGroupVariants({ variant }), className)}
-      {...props}
-    />
+    <InListContext value={role === "list"}>
+      <div
+        role={role}
+        data-slot="item-group"
+        data-variant={variant}
+        className={cn(itemGroupVariants({ variant }), className)}
+        {...props}
+      />
+    </InListContext>
   )
 }
 
@@ -40,9 +47,12 @@ function ItemSeparator({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
+  // A list may only own list items, so its separators are hidden from screen readers.
+  const inList = React.useContext(InListContext)
   return (
     <Separator
       data-slot="item-separator"
+      aria-hidden={inList || undefined}
       orientation="horizontal"
       className={cn("my-2 in-data-[slot=item-group]:my-0", className)}
       {...props}
@@ -51,7 +61,7 @@ function ItemSeparator({
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap rounded-lg border text-sm group-data-[variant=outline]/item-group:rounded-none transition-colors duration-150 ease-out outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [a]:hover:bg-accent/50 [a]:active:bg-accent [button]:text-left [button]:hover:bg-accent/50 [button]:active:bg-accent",
+  "group/item flex items-center w-full flex-wrap rounded-lg border text-sm group-data-[variant=outline]/item-group:rounded-none transition-colors duration-150 ease-out outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 [a]:hover:bg-accent/50 [a]:active:bg-accent [button]:text-left [button]:hover:bg-accent/50 [button]:active:bg-accent",
   {
     variants: {
       variant: {
@@ -65,15 +75,10 @@ const itemVariants = cva(
         xs: "gap-2 px-2.5 py-2",
         flush: "flex-nowrap gap-2.5 p-0",
       },
-      align: {
-        center: "items-center",
-        start: "items-start",
-      },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
-      align: "center",
     },
   }
 )
@@ -82,15 +87,16 @@ function Item({
   className,
   variant = "default",
   size = "default",
-  align = "center",
   render,
   ...props
 }: useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants>) {
+  const inList = React.useContext(InListContext)
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
-        className: cn(itemVariants({ variant, size, align, className })),
+        role: inList && !render ? "listitem" : undefined,
+        className: cn(itemVariants({ variant, size, className })),
       },
       props
     ),
@@ -99,7 +105,6 @@ function Item({
       slot: "item",
       variant,
       size,
-      align,
     },
   })
 }
@@ -109,7 +114,7 @@ function ItemMedia({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-media"
       className={cn(
-        "flex shrink-0 items-center justify-center gap-2 *:shrink-0 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start group-data-[align=start]/item:translate-y-0.5 [&_svg]:pointer-events-none",
+        "flex shrink-0 items-center justify-center gap-2 *:shrink-0 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none",
         className
       )}
       {...props}

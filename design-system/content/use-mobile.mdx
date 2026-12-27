@@ -1,0 +1,27 @@
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { useIsMobile } from "@/hooks/use-mobile";
+```
+
+```tsx
+const isMobile = useIsMobile();
+
+<PopoverContent side={isMobile ? "bottom" : "right"} />;
+```
+
+## Best practices
+
+- Use Tailwind's `md:` classes when only the style changes. They need no JavaScript.
+- Keep the page usable while the value is `false`, which it is on the server and on the first render.
+- Use [useMediaQuery](/use-media-query) for another width, or for something other than width.
+
+## API reference
+
+### Returns
+
+A `boolean`: `true` below 768px, the `md` breakpoint of Tailwind.

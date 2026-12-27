@@ -1,0 +1,72 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { CursorPagination } from "@/components/ui/cursor-pagination";
+```
+
+```tsx
+const monitors = ["Storefront", "Checkout API", "Image CDN"];
+const [page, setPage] = useState(1);
+const rows = monitors.slice((page - 1) * 2, page * 2);
+
+<CursorPagination
+  page={page}
+  count={rows.length}
+  pageSize={2}
+  total={monitors.length}
+  noun="monitors"
+  hasPrev={page > 1}
+  hasNext={page * 2 < monitors.length}
+  isFetching={false}
+  onPrev={() => setPage(page - 1)}
+  onNext={() => setPage(page + 1)}
+/>
+```
+
+## Table footer
+
+Pass it to `footer` on `DataTableFrame`.
+
+<Example file="under-a-table" wide />
+
+## Cursor without a total
+
+Keep the cursors you have passed in a list, so the page is one more than its length. Leave out `total`, and the label shows `noun` instead.
+
+<Example file="no-total" />
+
+## Rows per page
+
+Pass `pageSizeOptions` and `onPageSizeChange`. Go back to page 1 when the size changes, because the old page number points at other rows.
+
+<Example file="rows-per-page" />
+
+## Best practices
+
+- Set `isFetching` while a page loads, so a second press cannot skip a page.
+- Keep the old rows on screen until the new ones arrive, so the table keeps its height.
+- Pass `total` when the API knows it.
+- Name the items in `noun` with the word people see, such as alerts.
+- Use a [Log view](/log-view) for lines that keep arriving.
+- Use a [Button group](/button-group) for the previous and next of one item.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Goes to the previous or next page from its button. |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Opens the rows per page list from its trigger. |
+
+- Add a `role="status"` line that says which rows are on screen. The component does not announce a new page.
+
+## API reference
+
+These are all the props it takes.
+
+<Props />

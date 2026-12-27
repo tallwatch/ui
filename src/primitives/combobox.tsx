@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Combobox as ComboboxPrimitive } from "@base-ui/react";
+import { Combobox as ComboboxPrimitive, Input as InputPrimitive } from "@base-ui/react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@tallwatch/ui/lib/cn";
 
@@ -84,16 +84,14 @@ function ComboboxContent({
   anchor,
   children,
   ref,
-  container,
   ...props
 }: ComboboxPrimitive.Popup.Props &
-  Pick<ComboboxPrimitive.Portal.Props, "container"> &
   Pick<
     ComboboxPrimitive.Positioner.Props,
     "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
   >) {
   return (
-    <ComboboxPrimitive.Portal container={container}>
+    <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -123,9 +121,7 @@ function ComboboxList({
   children,
   ref,
   ...props
-}: Omit<ComboboxPrimitive.List.Props, "children"> & {
-  children?: React.ReactNode;
-}) {
+}: ComboboxPrimitive.List.Props) {
   const reduced = useReducedMotion() === true;
   const [listEl, setListEl] = React.useState<HTMLDivElement | null>(null);
   const [box, setBox] = React.useState<HighlightBox>({
@@ -212,7 +208,11 @@ function ComboboxList({
         transition={pillTransition}
         className="pointer-events-none absolute inset-x-1 top-0 z-0 rounded-sm bg-accent"
       />
-      {children}
+      {typeof children === "function" ? (
+        <ComboboxPrimitive.Collection>{children}</ComboboxPrimitive.Collection>
+      ) : (
+        children
+      )}
     </ComboboxPrimitive.List>
   );
 }
@@ -412,6 +412,7 @@ type ComboboxTagInputProps = {
   hint?: string;
   disabled?: boolean;
   id?: string;
+  "aria-label"?: string;
   className?: string;
 };
 
@@ -424,6 +425,7 @@ function ComboboxTagInput({
   hint = "Enter adds, Backspace removes",
   disabled = false,
   id,
+  "aria-label": ariaLabel,
   className,
 }: ComboboxTagInputProps) {
   const reduced = useReducedMotion() === true;
@@ -628,9 +630,10 @@ function ComboboxTagInput({
           >
             {draft || placeholder}
           </span>
-          <input
+          <InputPrimitive
             ref={inputRef}
             id={inputId}
+            aria-label={ariaLabel}
             type="text"
             disabled={disabled}
             value={draft}

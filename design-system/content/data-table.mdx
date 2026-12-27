@@ -1,0 +1,123 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import {
+  createAppColumnHelper,
+  DataTable,
+  DataTableFrame,
+  useAppTable,
+} from "@/components/ui/data-table";
+```
+
+```tsx
+const monitors = [
+  { id: "m1", name: "Storefront", uptime: 99.95 },
+  { id: "m2", name: "Checkout API", uptime: 99.86 },
+];
+
+const helper = createAppColumnHelper<(typeof monitors)[number]>();
+
+const columns = helper.columns([
+  helper.accessor("name", { header: "Monitor" }),
+  helper.accessor("uptime", { header: "Uptime" }),
+]);
+
+export function MonitorTable() {
+  const table = useAppTable({ data: monitors, columns });
+
+  return (
+    <DataTableFrame>
+      <DataTable table={table} columns={{ uptime: { align: "end" } }} />
+    </DataTableFrame>
+  );
+}
+```
+
+## Composition
+
+```text
+DataTableFrame
+├── Toolbar
+│   └── DataTableViewOptions
+├── DataTable
+└── DataTableFooter
+
+DataTableFrame
+└── Table
+    ├── TableHeader
+    │   └── TableRow
+    │       └── TableHead
+    └── TableBody
+        └── TableRow
+            ├── TableTreeCell
+            └── TableCell
+```
+
+## Sorting and columns
+
+Put `DataTableViewOptions` in the toolbar to let people hide columns.
+
+<Example file="sort-and-hide" wide />
+
+## Row selection
+
+Build the table from the `Table` parts. In column definitions, each new selection would replace the checkbox and drop keyboard focus.
+
+<Example file="select-rows" wide />
+
+## Clickable rows
+
+Pass `onRowClick` to `DataTable`, and put a button in the row for the keyboard. Its click reaches the row, so it needs no handler.
+
+<Example file="open-a-row" wide />
+
+## Tree rows
+
+Set `expanded` on the `TableTreeCell` of a parent row, and `branch` on its children. Use a plain `TableTreeCell` for a row with no children, so the names line up.
+
+<Example file="child-rows" wide />
+
+## Loading
+
+Pass `TableSkeletonRows` as `rowsAfter`, and say in a `role="status"` line that the rows are loading.
+
+<Example file="loading" wide />
+
+## No results
+
+Put an [Empty](/empty) in the frame in place of the table. Move focus to the search field when someone clears the search, because that button disappears.
+
+<Example file="nothing-matches" wide />
+
+## Best practices
+
+- Define the columns outside the component, and keep the same `data` array between renders.
+- Set `enableSorting: false` when rows arrive one page at a time, because sorting covers only the rows on screen.
+- Set `enableHiding: false` on the name column, so people can always tell rows apart.
+- Set `width: "fill"` on the name column and `align: "end"` on numbers.
+- Keep an error in the frame too, with a button that tries again.
+- Use an [Item](/item) for a short list with no columns, and a [Settings row](/settings-row) for one setting per row.
+- Use a [Timeline](/timeline) for events in time order, and a [Log view](/log-view) for log lines.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Enter</Kbd> <Kbd>Space</Kbd> | Sorts by the focused heading, then reverses the order, then removes the sort. On the toggle of a parent row, shows or hides its children. |
+| <Kbd>Up</Kbd> <Kbd>Down</Kbd> | Opens the Columns menu from its button, then moves through it. |
+| <Kbd>Esc</Kbd> | Closes the Columns menu. |
+
+- Name each checkbox after its row, such as Select Priya Nair.
+- Set `aria-sort` on `TableHead` when you build a sortable table from the parts. `DataTable` sets it for you.
+
+## API reference
+
+Other options of `useAppTable()` pass through to [TanStack Table](https://tanstack.com/table/latest).
+
+<Props />

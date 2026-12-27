@@ -1,0 +1,57 @@
+<Playground />
+
+## Installation
+
+<Installation />
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/ui/switch";
+```
+
+```tsx
+<Switch aria-label="Weekly report" defaultChecked />
+```
+
+## Settings rows
+
+Pass the `id` of the switch as `htmlFor` of its [Settings row](/settings-row).
+
+<Example file="on-a-settings-page" />
+
+## Disabled
+
+Keep the switch on the page, so people see how it is set. Say who can change it in the `disabledReason` of its [Settings row](/settings-row).
+
+<Example file="not-allowed" />
+
+## Saving
+
+Flip it at once, set `disabled` while the request runs, and flip it back when the request fails. Turn this one off to see a failure.
+
+<Example file="while-it-saves" />
+
+## Best practices
+
+- Label the switch with what it turns on, never with On or Off.
+- Save the change right away, with no Save button.
+- Describe what it changes in the description of its row or field.
+- Use a [Checkbox](/checkbox) for a choice saved with a form.
+- Use a [Segmented control](/toggle-group) to pick between two named options.
+
+## Accessibility
+
+| Key | Action |
+| --- | --- |
+| <Kbd>Space</Kbd> <Kbd>Enter</Kbd> | Turns the setting on or off. |
+
+- Point a label at the `id` of the switch, or pass `aria-label`.
+- Point `aria-describedby` at the text that explains it. A `Field`, and a `SettingsRow` with `htmlFor`, do this for you.
+- Show in text why a switch is disabled, because Tab skips it.
+
+## API reference
+
+Other props pass through to [Base UI Switch](https://base-ui.com/react/components/switch).
+
+<Props />

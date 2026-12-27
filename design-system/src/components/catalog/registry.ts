@@ -1,24 +1,24 @@
+import { GET_STARTED } from "./get-started/pages.ts";
 import { CONTROLS } from "./registry-controls.ts";
 import { DATA } from "./registry-data.ts";
 import { FIELDS } from "./registry-fields.ts";
 import { FOUNDATIONS } from "./registry-foundations.ts";
+import { HOOK_PAGES } from "./registry-hooks.ts";
 import { OVERLAYS } from "./registry-overlays.ts";
 import { STATUS } from "./registry-status.ts";
 import { SURFACES } from "./registry-surfaces.ts";
 
-export type CatalogEntry = {
+export type Page = {
   slug: string;
   name: string;
-  /** The page lead and its meta description: plain ASCII, under 160 characters. */
+  /** The meta description, and the page lead when there is no `lead`: plain ASCII, under 160 characters. */
   purpose: string;
+  lead?: string;
+};
+
+export type CatalogEntry = Page & {
   /** Repo-relative files this entry documents; the coverage test reads these. */
   sources: readonly string[];
-  /** When this is the right component; foundation pages have none. */
-  use?: string;
-  /** When another component fits better, and which one. */
-  instead?: readonly { when: string; slug: string }[];
-  /** The rules for using it, shown as a numbered list: two to five plain sentences. */
-  practices: readonly string[];
 };
 
 const byName = (a: CatalogEntry, b: CatalogEntry) => a.name.localeCompare(b.name);
@@ -34,16 +34,14 @@ export const COMPONENTS: readonly CatalogEntry[] = [
   ...STATUS,
 ].sort(byName);
 
-// Start here, then components A to Z: the order of the sidebar and the prev/next links.
-export const CATALOG: readonly CatalogEntry[] = [...FOUNDATION_PAGES, ...COMPONENTS];
+export const CATALOG: readonly CatalogEntry[] = [...FOUNDATION_PAGES, ...COMPONENTS, ...HOOK_PAGES];
 
-export const findEntry = (slug: string) =>
-  CATALOG.find((entry) => entry.slug === slug);
+// Every page but the Overview, in the order of the sidebar and the prev/next links.
+export const PAGES: readonly Page[] = [...GET_STARTED, ...CATALOG];
+
+export const findPage = (slug: string) => PAGES.find((page) => page.slug === slug);
 
 export function neighbours(slug: string) {
-  const i = CATALOG.findIndex((entry) => entry.slug === slug);
-  return {
-    prev: i > 0 ? CATALOG[i - 1] : undefined,
-    next: i >= 0 && i < CATALOG.length - 1 ? CATALOG[i + 1] : undefined,
-  };
+  const i = PAGES.findIndex((page) => page.slug === slug);
+  return { prev: PAGES[i - 1], next: PAGES[i + 1] };
 }

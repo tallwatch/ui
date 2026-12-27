@@ -44,7 +44,6 @@ const dialogContentVariants = cva(
         lg: "sm:max-w-lg",
         xl: "sm:max-w-xl",
         "2xl": "sm:max-w-2xl",
-        "3xl": "sm:max-w-3xl",
         "5xl": "sm:max-w-5xl",
       },
     },
@@ -58,15 +57,13 @@ function DialogContent({
   variant = "default",
   size = "md",
   showCloseButton = true,
-  container,
   ...props
 }: DialogPrimitive.Popup.Props &
-  Pick<DialogPrimitive.Portal.Props, "container"> &
   VariantProps<typeof dialogContentVariants> & {
     showCloseButton?: boolean
   }) {
   return (
-    <DialogPortal container={container}>
+    <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
@@ -141,17 +138,13 @@ function DialogFooter({
 
 function DialogTitle({
   className,
-  truncate = false,
   ...props
-}: DialogPrimitive.Title.Props & {
-  truncate?: boolean
-}) {
+}: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
         "text-base leading-snug font-semibold text-balance",
-        truncate && "truncate",
         className
       )}
       {...props}

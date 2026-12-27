@@ -6,7 +6,6 @@ import { GeistSans } from "geist/font/sans";
 import { ThemeProvider } from "next-themes";
 import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
-import { CatalogFooter } from "@/components/catalog/catalog-footer";
 import { CatalogShell } from "@/components/catalog/catalog-shell";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/components/seo/page-metadata";
 import "./globals.css";
@@ -27,9 +26,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TooltipProvider>
             <CatalogShell>{children}</CatalogShell>
-            <CatalogFooter />
           </TooltipProvider>
-          <Toaster position="top-center" />
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>

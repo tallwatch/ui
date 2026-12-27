@@ -4,11 +4,9 @@ import type { ReactNode } from "react";
 
 // Same box as UptimeTrack of the same variant, so nothing moves when the days arrive.
 export function UptimeTrackSkeleton({
-  days = 90,
   variant = "compact",
   title,
 }: {
-  days?: number;
   variant?: "full" | "compact";
   title?: ReactNode;
 }) {
@@ -22,7 +20,7 @@ export function UptimeTrackSkeleton({
         compact ? "h-4 p-0.5" : "h-7 p-0.75",
       )}
     >
-      {Array.from({ length: days }, (_, i) => (
+      {Array.from({ length: 90 }, (_, i) => (
         <span
           key={i}
           className="min-w-0 flex-1 animate-pulse rounded-xs bg-input/60 motion-reduce:animate-none"

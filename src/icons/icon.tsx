@@ -69,5 +69,5 @@ function Icon({
   );
 }
 
-export { Icon, iconVariants };
+export { Icon };
 export type { IconVariantProps };

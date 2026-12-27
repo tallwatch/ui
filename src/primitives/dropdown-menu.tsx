@@ -44,10 +44,8 @@ function DropdownMenuContent({
   className,
   children,
   ref,
-  container,
   ...props
 }: MenuPrimitive.Popup.Props &
-  Pick<MenuPrimitive.Portal.Props, "container"> &
   Pick<
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
@@ -116,7 +114,7 @@ function DropdownMenuContent({
         }
 
   return (
-    <MenuPrimitive.Portal container={container}>
+    <MenuPrimitive.Portal>
       <MenuPrimitive.Backdrop
         data-slot="dropdown-menu-backdrop"
         className="fixed inset-0 z-50 bg-black/10 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs sm:hidden"
