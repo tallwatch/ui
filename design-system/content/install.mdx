@@ -1,6 +1,6 @@
 ## 1. Set up shadcn
 
-Skip this when the project already has a `components.json`. When it asks for a component library, pick Base UI. Any preset works, because the next step replaces its colors.
+Skip this when the project already has a `components.json`. When it asks for a component library, pick Base UI. Any preset works.
 
 ```bash
 npx shadcn@latest init
@@ -10,7 +10,9 @@ In Vite, add Tailwind CSS 4 and the `@` path alias first, as in [shadcn's Vite g
 
 ## 2. Add the theme
 
-It brings the color tokens, the status colors, the corner sizes and Paper Mono, the font for code. Answer yes when it asks to overwrite the existing CSS variables, or the components keep the colors of the preset.
+Skip this and step 3 to keep your own look: components use the colors, corners and fonts your project already has.
+
+The theme replaces them with ours. It brings the color tokens, the status colors, the corner sizes and Paper Mono, the font for code. Answer yes when it asks to overwrite the existing CSS variables.
 
 ```bash
 npx shadcn@latest add https://ui.tallwatch.com/r/theme.json

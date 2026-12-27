@@ -8,7 +8,7 @@ Components use only the theme's tokens, such as `foreground`, `muted` and `borde
 
 ## Styling
 
-Set the look of a component with its props. Put width, spacing and position on a plain wrapper element. The lint rules refuse a `className` on a component.
+Set the look of a component with its props. Put width, spacing and position on a plain wrapper element. In our own repository, a lint rule refuses a `className` on a component.
 
 ## Icons
 
@@ -16,7 +16,7 @@ Icons are Solar Line Duotone, exported under the names lucide uses. Render them 
 
 ## Registry
 
-The build writes a shadcn registry item from each source file. It rewrites the imports to your project's paths, pins the dependencies and adds the theme.
+The build writes a shadcn registry item from each source file. It rewrites the imports to your project's paths, keeps the version ranges of the dependencies and adds the tokens a shadcn theme lacks, such as the status colors.
 
 ## Examples and props
 

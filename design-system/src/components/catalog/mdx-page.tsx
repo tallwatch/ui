@@ -21,7 +21,9 @@ const FENCE_TITLE: Record<string, string> = { tsx: "TSX", json: "JSON", bash: "T
 const COMPONENTS = {
   // data-toc puts a heading in the "On this page" list.
   h2: (props: ComponentProps<"h2">) => <h2 data-toc="" {...props} />,
-  a: ({ href = "", ...props }: ComponentProps<"a">) => <Link href={href} {...props} />,
+  // A full address can be a file of this site, such as /llms.txt, which Link would open as a page.
+  a: ({ href = "", ...props }: ComponentProps<"a">) =>
+    href.startsWith("http") ? <a href={href} {...props} /> : <Link href={href} {...props} />,
   code: InlineCode,
   table: (props: ComponentProps<"table">) => (
     <div className="overflow-x-auto">

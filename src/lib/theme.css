@@ -45,7 +45,7 @@
   --color-status-maintenance: var(--status-maintenance);
   --color-status-maintenance-foreground: var(--status-maintenance-foreground);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans, ui-sans-serif), system-ui, sans-serif;
   --font-mono: "Paper Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

@@ -19,12 +19,16 @@ async function item(name: string) {
   return JSON.parse(await readFile(path.join(out, `${name}.json`), "utf8"));
 }
 
-test("every primitive is an item, and the theme comes with it", async () => {
+test("every primitive is an item, and brings our tokens but never the whole theme", async () => {
   assert.ok(items.size > 60, `${items.size} items`);
   const button = await item("button");
   assert.equal(button.type, "registry:ui");
   assert.equal(button.files[0].path, "components/ui/button.tsx");
-  assert.ok(button.registryDependencies.includes("https://ui.tallwatch.com/r/theme.json"));
+  assert.ok(button.registryDependencies.includes("https://ui.tallwatch.com/r/tokens.json"));
+  for (const name of items.keys()) {
+    const deps = (await item(name)).registryDependencies ?? [];
+    assert.ok(!deps.includes("https://ui.tallwatch.com/r/theme.json"), `${name} would replace the project's theme`);
+  }
   assert.ok(button.registryDependencies.includes("utils"));
   assert.ok(button.dependencies.includes("class-variance-authority@^0.7.1"), button.dependencies.join());
 });
@@ -54,6 +58,21 @@ test("every registry dependency names an item that was written", async () => {
       if (dep === "utils") continue;
       const file = path.join(out, dep.slice("https://ui.tallwatch.com/r/".length));
       assert.ok(existsSync(file), `${name} needs ${dep}`);
+    }
+  }
+});
+
+test("the tokens leave every name of a shadcn theme alone", async () => {
+  const { cssVars, css } = await item("tokens");
+  assert.equal(css, undefined);
+  assert.match(cssVars.light["status-up"], /^oklch/);
+  assert.equal(cssVars.theme["spacing-sheet"], "80dvh");
+  const names = Object.values(cssVars as Record<string, object>).flatMap((side) => Object.keys(side));
+  assert.deepEqual(names.filter((n) => !/status|solar|grid|spacing/.test(n)), []);
+  for (const side of Object.values(cssVars as Record<string, Record<string, string>>)) {
+    for (const value of Object.values(side)) {
+      const [, used] = /var\(--([\w-]+)/.exec(value) ?? [];
+      assert.ok(!used || used in cssVars.light, `${value} needs a token the project may not have`);
     }
   }
 });

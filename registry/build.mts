@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { CATALOG } from "../design-system/src/components/catalog/registry.ts";
-import { themeItem } from "./theme-item.mts";
+import { themeItems } from "./theme-item.mts";
 
 const PKG = fileURLToPath(new URL("../", import.meta.url));
 // REGISTRY_BASE lets a local server stand in for ui.tallwatch.com when testing an install.
@@ -68,7 +68,7 @@ export async function buildRegistry(outDir: string) {
   const items = new Map<string, Record<string, unknown>>();
   const sources = new Map<string, string>();
   const purpose = new Map(CATALOG.map((entry) => [entry.slug, entry.purpose]));
-  const themeUrl = `${BASE}/theme.json`;
+  const tokensUrl = `${BASE}/tokens.json`;
   while (queue.length) {
     const src = queue.shift() as string;
     const item = itemOf(src);
@@ -78,7 +78,7 @@ export async function buildRegistry(outDir: string) {
     sources.set(item.name, src);
     let content = await readFile(src, "utf8");
     const dependencies = new Set<string>();
-    const registryDependencies = new Set<string>(item.type === "registry:ui" ? [themeUrl] : []);
+    const registryDependencies = new Set<string>(item.type === "registry:ui" ? [tokensUrl] : []);
     for (const [, spec] of content.matchAll(IMPORT)) {
       if (spec === "@tallwatch/ui/lib/cn") {
         registryDependencies.add("utils");
@@ -105,10 +105,10 @@ export async function buildRegistry(outDir: string) {
       files: [{ path: item.out, type: item.type, content }],
     });
   }
-  const theme = await themeItem(path.join(PKG, "src/lib/theme.css"), [
+  const themes = await themeItems(path.join(PKG, "src/lib/theme.css"), [
     pinned("@fontsource-variable/paper-mono"),
   ]);
-  items.set("theme", theme);
+  for (const theme of themes) items.set(theme.name, theme);
 
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });

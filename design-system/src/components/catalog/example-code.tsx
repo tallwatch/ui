@@ -22,8 +22,9 @@ export function ExampleCode({ code: source, folded = false }: { code: string; fo
         ))}
       </CodeBlockContent>
       {open ? (
+        // Takes the focus of View code, which is gone once pressed.
         <div className="absolute top-2 right-2">
-          <CopyButton value={code} variant="outline" size="icon-xs" aria-label="Copy code" />
+          <CopyButton value={code} variant="outline" size="icon-xs" aria-label="Copy code" autoFocus={folded} />
         </div>
       ) : (
         <div className="absolute inset-px flex items-center justify-center rounded-md bg-linear-to-t from-card to-card/20">

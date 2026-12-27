@@ -29,7 +29,7 @@ Or give the registry its short name once, in `components.json`:
 npx shadcn@latest add @tallwatch/button
 ```
 
-The CLI also pulls what the component needs: the theme (tokens, status colours, base layer), the icon set, hooks and other primitives it imports. `https://ui.tallwatch.com/r/registry.json` lists every item.
+The CLI also pulls what the component needs: the status colours and a few layout tokens, the icon set, hooks and other primitives it imports. Your own colours, corners and fonts stay as they are. For the Tallwatch look, add `theme` too; it replaces them. `https://ui.tallwatch.com/r/registry.json` lists every item.
 
 ## Where the work happens
 
